@@ -1,0 +1,247 @@
+// Side Menu
+.u_sidemenu {
+  background-color: $u_white;
+  height: 100%;
+  border-top: 1px solid #e8eaf2;;
+  overflow-y: auto;
+
+  // Admin's SideMenu renders the items directly in the <ul>, which already scrolls, so it opts out
+  // of the framework's flex column and sticks the search box to the top instead. Everything else
+  // about the searchable variant comes from the framework.
+  &.u_sidemenu-searchable {
+    display: block;
+
+    > :first-child {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      background-color: $u_white;
+    }
+  }
+
+  &-header {
+    background-color: $u_white;
+    position: sticky;
+    top: 0;
+    z-index: 11;
+
+    h6 {
+      @include defaultFontStyle(700, 14, 18, $u_title);
+    }
+
+    p {
+      @include defaultFontStyle(500, 14, 21, $u_icon-bg);
+      padding-top: 5px;
+    }
+
+    div .u_filter {
+      margin-left: auto;
+      padding-left: 29px !important;
+
+      &:before {
+        content: unset !important;
+      }
+    }
+  }
+
+  @include mediaQuery($ipad) {
+    position: fixed;
+    right: -100%;
+    top: 0;
+    max-width: 280px;
+    width: 100%;
+    z-index: 1003;
+    padding: 60px 10px;
+    transition: 0.2s linear;
+    height: 100%;
+  }
+
+  &-active {
+    @include mediaQuery($ipad) {
+      right: 0;
+    }
+  }
+
+  li {
+    list-style: none;
+    background-color: $u_white;
+    margin: 0 10px;
+
+    .u_icons {
+      opacity: 0;
+    }
+
+    .u_sidemenu-template {
+      &:hover {
+        .u_icons {
+          opacity: 1;
+        }
+      }
+    }
+
+    &.u_sidemenu-item-active, &:hover {
+      .u_sidemenu-item {
+        p {
+          color: $u_blue;
+          .u_fill {
+            fill: $u_blue;
+          }
+        }
+        &:before {
+          content: '';
+          position: absolute;
+          top: 50%;
+          transform: translateY(-50%);
+          left: -10px;
+          width: 3px;
+          height: 30px;
+          background-color: $u_blue;
+        }
+      }
+    }
+
+    &.u_sidemenu-item-active {
+      p {
+        .u_fill {
+          fill: $u_blue;
+        }
+        font-weight: 700 !important;
+      }
+
+      .u_sidemenu-item-list {
+        max-height: 500px;
+        padding: 8px 5px;
+        border-top: 1px solid $u_lightborder;
+
+        &.active {
+          display: block;
+        }
+      }
+    }
+
+    &.u_sidemenu-has-list {
+      .u_sidemenu-item {
+        &:after {
+          content: '';
+          border: 1.5px solid $u_title;
+          width: 8px;
+          height: 8px;
+          position: absolute;
+          right: 10px;
+          top: 18px;
+          border-right-color: transparent;
+          border-top-color: transparent;
+          transform: rotate(-45deg);
+        }
+      }
+
+      &.u_sidemenu-item-active {
+        .u_sidemenu-item {
+          &:after {
+            border-left-color: $u_blue;
+            border-bottom-color: $u_blue;
+            transform: rotate(135deg) !important;
+            top: 21px;
+          }
+        }
+      }
+    }
+
+    .u_sidemenu-item {
+      padding: 15px 5px;
+      position: relative;
+      cursor: pointer;
+      text-transform: capitalize;
+      border-bottom: 1px solid $u_lightborder;
+
+      @include mediaQuery($large) {
+        padding: 12px 5px;
+      }
+
+      p {
+        @include defaultFontStyle(600, 14, 18, $u_title);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      &-count {
+        width: 20px;
+        height: 20px;
+        background-color: rgba($u_blue, 0.1);
+        @include defaultFontStyle(700, 10, 12, $u_blue);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;;
+      }
+    }
+  }
+
+  .u_sidemenu-item-list {
+    max-height: 0;
+    overflow: hidden;
+
+    li {
+      @include defaultFontStyle(400, 14, 18, $u_title);
+      position: relative;
+      padding: 8px 15px;
+      cursor: pointer;
+      white-space: break-spaces;
+
+      @include mediaQuery($desktop) {
+        @include mediaFontStyle(12, 16);
+      }
+
+      &.u_sidemenu-item-list-active, &:hover {
+        color: $u_blue;
+
+        &:before {
+          content: '';
+          position: absolute;
+          left: 0;
+          top: 50%;
+          transform: translateY(-50%);
+          width: 3px;
+          height: 20px;
+          border-radius: 0 10px 10px 0;
+          background-color: $u_blue;
+        }
+      }
+    }
+  }
+  .u_errorpage {
+    h2 {
+      @include mediaFontStyle(14, 16)
+    }
+  }
+
+  .u_add-template {
+    background: $u_blue;
+    display: flex;
+    align-items: center;
+    border-radius: 3px;
+    padding: 10px 20px;
+    cursor: pointer;
+
+    span {
+      @include mediaFontStyle(14, 18);
+      font-weight: 700;
+      color: $u_white;
+      margin-left: 10px;
+    }
+  }
+}
+
+// Sidebar menu partition
+.u_menu-item-partition + li {
+  &:after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 10px;
+    width: calc(100% - 20px);
+    height: 1px;
+    background: $u_lightborder;
+  }
+}

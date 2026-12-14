@@ -1,0 +1,37 @@
+.u_ie {
+  padding: 20px;
+
+  &-success {
+    margin-bottom: 20px;
+  }
+
+  &-error {
+    margin-bottom: 20px;
+    border: 1px solid $u_pastelred;
+
+    h5 {
+      background-color: rgba(255, 105, 97, 0.15);
+      color: $u_pastelred;
+      border-bottom: 1px solid $u_pastelred;
+      padding: 20px;
+    }
+
+
+  }
+
+  &-duplicate {
+    margin-bottom: 20px;
+    border: 1px solid $u_gray;
+
+    h5 {
+      background-color: rgba(0, 0, 0, 0.05);
+      padding: 20px;
+    }
+  }
+
+  &-no-data {
+    text-align: center;
+    padding: 40px 20px;
+    color: #888;
+  }
+}

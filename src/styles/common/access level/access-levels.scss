@@ -1,0 +1,151 @@
+// Access Levels Master Settings
+.u_access-level {
+  .u_side-modal-body {
+    overflow: auto !important;
+  }
+}
+
+// Access Levels Table Listing
+.u_ac-table {
+  tbody {
+    tr {
+      td {
+        white-space: nowrap;
+        width: 65%;
+      }
+
+      &.u_inactive {
+        .u_ac-table-name {
+          color: $u_font;
+        }
+      }
+    }
+  }
+
+  &-name {
+    color: $u_title;
+    font-weight: 500;
+    max-width: 690px;
+  }
+}
+
+// Add Access Levels - Basic Info
+.u_ac-common {
+  &-dec {
+    font-size: 1.4rem;
+    line-height: 2.2rem;
+  }
+}
+
+// Add Access Levels - HRMS
+.u_ac-view {
+  margin-bottom: 20px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  &-list {
+    border: 1px solid $u_lightborder;
+    background: $u_white;
+
+    &-header {
+      padding: 15px 10px;
+      background: $u_thead_bg;
+
+      // .u_checkbox {
+      //   span {
+      //     font-weight: 600;
+      //   }
+      // }
+
+      // .u_checkbox-error {
+      //   .u_checkbox {
+      //     label {
+      //       &:before {
+      //         border-color: $u_gray;
+      //         background-color: $u_green;
+      //       }
+      //     }
+
+      //     span {
+      //       color: $u_green;
+      //     }
+      //   }
+      // }
+    }
+
+    &-content {
+      border-top: 1px solid $u_lightborder;
+      border-bottom: 1px solid $u_lightborder;
+      margin-top: -1px;
+      padding-left: 50px;
+      height: 40px;
+      padding-right: 15px;
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      @include mediaQuery($desktop) {
+        padding-left: 45px;
+      }
+      @include mediaQuery($desktop) {
+        padding-left: 10px;
+      }
+
+      &-name {
+        width: 20%;
+
+        h6 {
+          @include defaultFontStyle(500, 14, 16, $u_title);
+        }
+      }
+
+      &-checkbox {
+        padding: 0 15px;
+      }
+
+      &-access {
+        margin-left: auto;
+
+        span {
+          @include defaultFontStyle(600, 14, 16, $u_title);
+
+          &.u_active {
+            color: $u_green;
+          }
+        }
+
+        .u_divider {
+          color: $u_lightborder;
+          padding: 0 10px;
+        }
+      }
+
+      &:hover {
+        background-color: $u_tr;
+      }
+    }
+  }
+}
+
+// Add Access Levels - PMS & Chat
+.u_common-pms-chat {
+  &-inner {
+    border: 1px solid $u_lightborder;
+    height: 40px;
+    padding: 0 15px;
+
+    &:first-child {
+      border-radius: 5px 5px 0 0;
+    }
+
+    &:last-child {
+      border-radius: 0 0 5px 5px;
+    }
+  }
+}
+
+
+

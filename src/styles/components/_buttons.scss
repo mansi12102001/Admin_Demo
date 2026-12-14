@@ -1,0 +1,430 @@
+.u_btn {
+  display: block;
+  @include defaultFontStyle(bold, 16, 18, $u_white);
+  padding: 15px 25px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 1100ms cubic-bezier(0.19, 1, 0.22, 1);
+  width: 100%;
+  user-select: none;
+  overflow: hidden;
+  position: relative;
+  z-index: 0;
+
+  &:after,
+  &:before {
+    content: "";
+    left: -50%;
+    opacity: 0.1;
+    position: absolute;
+    // transition: all 1100ms cubic-bezier(0.19, 1, 0.22, 1);
+    width: 50px;
+    z-index: -1;
+    height: 100%;
+    top: 0;
+    bottom: 0;
+    @include mediaQuery($ipad) {
+      content: none;
+    }
+  }
+
+  &:before {
+    left: auto;
+    right: -50%;
+  }
+
+  &__smallBtn {
+    padding: 12px;
+    @include defaultFontStyle(bold, 12, 14, $u_white);
+    @include mediaQuery($desktop) {
+      padding: 10px;
+    }
+    @include mediaQuery($ipad) {
+      padding: 8px 10px;
+    }
+  }
+
+  &__blue {
+    border: 1px solid $u_blue;
+    background: $u_blue;
+    color: $u_white;
+
+    &:after,
+    &:before {
+      background: $u_white;
+    }
+  }
+
+  &__lightblue {
+    border: 1px solid $u_blue;
+    background: $u_blue;
+    color: $u_white;
+
+    &:after,
+    &:before {
+      background: $u_white;
+    }
+  }
+
+  &__white {
+    border: 1px solid $u_dark_gray;
+    background: $u_white;
+    color: $u_dark_gray;
+
+    &:after,
+    &:before {
+      background: $u_dark_gray;
+    }
+  }
+
+  &__gray {
+    border: 1px solid $u_gray;
+    background: $u_gray;
+    color: $u_font;
+
+    &:after,
+    &:before {
+      background: $u_font;
+    }
+  }
+
+  &__green {
+    border: 2px solid $u_green;
+    background: $u_green;
+    text-transform: uppercase;
+    min-width: 130px;
+
+    &:after,
+    &:before {
+      background: $u_white;
+    }
+  }
+
+  &__red {
+    border: 2px solid $u_pastelred;
+    background: $u_pastelred;
+    text-transform: uppercase;
+    min-width: 130px;
+
+    &:after,
+    &:before {
+      background: $u_white;
+    }
+  }
+
+  &__orange {
+    border: 2px solid $u_orange;
+    background: $u_orange;
+    text-transform: uppercase;
+    min-width: 130px;
+
+    &:after,
+    &:before {
+      background: $u_white;
+    }
+  }
+
+  &__blue-border {
+    background-color: $u_white;
+    border-radius: 3px;
+    border: 2px solid $u_blue;
+    text-transform: uppercase;
+    color: $u_blue;
+
+    &:after,
+    &:before {
+      background: $u_blue;
+    }
+  }
+
+  &__transparent {
+    border: 2px solid $u_dark_gray;
+    background: transparent !important;
+    color: $u_font;
+
+    &:after,
+    &:before {
+      background: $u_dark_gray;
+    }
+  }
+
+  &__navBtn {
+    background-color: $u_white;
+    border-radius: 3px;
+    @include defaultFontStyle(bold, 12, 14, $u_font);
+    padding: 12px;
+    cursor: pointer;
+    width: 40px;
+    border: 2px solid rgba(139, 169, 254, 0.5);
+  }
+
+  &__blueFill {
+    background: rgba($u_blue, 0.1);
+    border: 1px solid $u_blue;
+    font-size: 1.4rem;
+    line-height: 1.6rem;
+    color: $u_blue;
+    min-width: 110px;
+    padding: 11px 12px;
+    @include mediaQuery($desktop) {
+      padding: 10px;
+      @include mediaFontStyle(12, 14);
+    }
+    @include mediaQuery($ipad) {
+      padding: 8px 10px;
+    }
+
+    span {
+      color: $u_blue;
+    }
+
+    &:after,
+    &:before {
+      background: $u_blue;
+    }
+  }
+
+  &__redFill {
+    background: rgba($u_pastelred, 0.1);
+    border: 1px solid $u_pastelred;
+    font-size: 1.4rem;
+    line-height: 1.6rem;
+    color: $u_pastelred;
+    min-width: 110px;
+    padding: 11px 12px;
+    @include mediaQuery($desktop) {
+      padding: 10px;
+      @include mediaFontStyle(12, 14);
+    }
+    @include mediaQuery($ipad) {
+      padding: 8px 10px;
+    }
+
+    span {
+      color: $u_pastelred;
+    }
+
+    &:after,
+    &:before {
+      background: $u_pastelred;
+    }
+  }
+
+  &:focus {
+    outline: none;
+  }
+
+  &__disabled {
+    opacity: 0.5;
+    pointer-events: none;
+    cursor: auto;
+
+    input {
+      pointer-events: none;
+      -moz-user-select: none;
+      -webkit-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: auto;
+  }
+
+  &:hover {
+    box-shadow: 0px 0px 2px 1px rgba(0, 0, 0, 0.2);
+    transition: all 1100ms cubic-bezier(0.19, 1, 0.22, 1);
+
+    &:after {
+      transition: all 1100ms cubic-bezier(0.19, 1, 0.22, 1);
+      left: 120%;
+    }
+
+    &:before {
+      transition: all 1100ms cubic-bezier(0.19, 1, 0.22, 1);
+      right: 120%;
+    }
+  }
+
+  &-mobile {
+    width: 32px !important;
+    height: 32px;
+    min-width: 32px !important;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__skip {
+    padding: 10px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__loading {
+    pointer-events: none;
+
+    &::before {
+      right: 0;
+      width: 100%;
+      background: $u_black;
+      opacity: 0.1;
+    }
+
+    .u_btn__loader {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: absolute;
+      top: 0;
+      left: 0;
+      background: rgba(0, 0, 0, 0.3);
+
+      &::before {
+        content: '';
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        border: 3px solid $u_black;
+        border-left-color: transparent;
+        animation: loader 1s infinite forwards;
+      }
+    }
+  }
+}
+
+.u_tags {
+  padding: 7px 10px;
+  border-radius: 5px;
+  border: 1px solid transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  p {
+    @include mediaFontStyle(14, 16);
+    color: $u_orange;
+    text-transform: uppercase;
+    word-break: break-all;
+    cursor: default;
+  }
+
+  &-yellow {
+    background: rgba(255, 167, 0, 0.05);
+    border: 1px solid $u_orange;
+    border-radius: 3px;
+    color: $u_orange;
+  }
+}
+
+.u_close-btn__blue {
+  background: rgba(0, 122, 255, 0.15);
+  width: 30px;
+  height: 30px;
+  display: flex;
+  justify-content: center !important;
+  align-items: center;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+// Alert
+.u_alert {
+  display: inline-flex;
+  padding: 10px 15px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  //max-width: 800px;
+  &.u_p-0 {
+    padding: 0;
+  }
+
+  &-icon {
+    margin-right: 10px;
+  }
+
+  p {
+    @include mediaFontStyle(14, 16);
+    font-weight: 600;
+    @include mediaQuery($ipad) {
+      @include mediaFontStyle(12, 14);
+    }
+
+  }
+
+  &-full {
+    display: flex;
+  }
+
+  &-danger {
+    background-color: rgba($u_pastelred, 0.05);
+    border-color: rgba($u_pastelred, 0.5);
+
+    p {
+      color: $u_pastelred;
+    }
+  }
+
+  &-warning {
+    background-color: rgba($u_orange, 0.05);
+    border-color: rgba($u_orange, 0.5);
+
+    p {
+      color: $u_orange;
+    }
+  }
+}
+
+@keyframes loader {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.u_admin-label, .u_active-btn, .u_inactive-btn {
+  border-radius: 3px;
+  padding: 8px 15px;
+  font-weight: bold;
+}
+
+.u_admin-label {
+  color: $u_white;
+  background-color: $u_green;
+}
+
+.u_active-btn {
+  color: $u_green;
+  @include backgroundOpacity($u_green, 0.15);
+}
+
+.u_inactive-btn {
+  @include backgroundOpacity($u_pastelred, 0.15);
+  color: $u_pastelred;
+}
+
+.u_modal-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 10px 15px;
+  border-top: 1px solid $u_darkborder;
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  background: #F5F6FA;
+
+  button {
+    min-width: 100px;
+    width: auto;
+    margin-left: 10px;
+  }
+}

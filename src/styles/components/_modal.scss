@@ -1,0 +1,91 @@
+.u_confirmation-modal {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 101;
+    display: flex;
+    overflow-y: auto;
+  
+    .u_modal-content {
+      background-color: $u_white;
+      max-width: 480px;
+      width: 100%;
+      border-radius: 5px;
+      margin: auto;
+      position: relative;
+      z-index: 2;
+      @include mediaQuery($desktop) {
+        max-width: 450px;
+      }
+  
+      //&.active {
+      //  transform: translate(-50%, -50%) scale(1);
+      //}
+  
+      .u_confirmation-header {
+        background: $u_bg;
+        border: 1px solid $u_lightborder;
+        border-radius: 5px 5px 0 0;
+        padding: 10px 20px;
+        @include mediaQuery($desktop) {
+          padding: 10px;
+        }
+  
+        h3 {
+          @include mediaQuery($desktop) {
+            @include mediaFontStyle(18, 20);
+          }
+        }
+      }
+  
+      .u_confirmation-body {
+        padding: 20px;
+  
+        h3 {
+          @include mediaQuery($desktop) {
+            @include mediaFontStyle(16, 18);
+          }
+        }
+  
+        p {
+          @include mediaQuery($desktop) {
+            @include mediaFontStyle(16, 18);
+          }
+  
+          strong {
+            color: $u_title;
+          }
+        }
+      }
+  
+      .u_confirmation-footer {
+        border-radius: 0 0 3px 3px;
+        overflow: hidden;
+  
+        button {
+          border-radius: 0;
+          @include mediaQuery($desktop) {
+            padding: 20px;
+            @include mediaFontStyle(16, 18);
+          }
+        }
+      }
+    }
+  }
+  
+  .u_status-edit {
+    min-width: 180px;
+  }
+  
+  // Modal overlay
+  .u_modal-overlay {
+    background: rgba(0, 0, 0, 0.4);
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    left: 0;
+  }
+  

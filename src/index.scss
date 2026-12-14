@@ -1,0 +1,94 @@
+/* Helpers */
+@import '~ubs-framework/scss/variable';
+@import "~ubs-framework/scss/mixins";
+@import "~ubs-framework/scss/index.scss";
+
+/* Common */
+@import "styles/common/common";
+/* Common */
+@import "styles/common/commonClass";
+/* Common Classes */
+@import "styles/common/override";
+/* Override CSS */
+@import "styles/common/layout";
+/* Project Layout */
+
+
+/* Forms */
+@import "styles/forms/labels";
+/* Form Label */
+@import "styles/forms/u_input_group";
+/* Form Input */
+@import "styles/forms/form_select";
+/* Form Select Box */
+@import "styles/forms/u_input";
+/* Form Input */
+@import "styles/forms/form_file";
+/* Plan Card */
+@import "styles/forms/plan_form";
+
+/* Components */
+@import "styles/components/buttons";
+/* Buttons */
+@import "styles/components/accordian";
+/* Popover */
+@import "styles/components/pagination";
+/* Pagination */
+@import "styles/components/table";
+/* Table */
+@import "styles/components/drag-table";
+/* Table */
+@import "styles/components/filter_options";
+@import "styles/components/filters";
+@import "styles/components/app-list";
+@import "styles/components/assign_employees";
+@import "styles/components/daterangepicker";
+
+/* File Popup View*/
+@import "styles/components/file-popup-view";
+/* Company Notes */
+@import "styles/components/company-notes";
+@import "styles/components/notification";
+
+// Employee List
+@import "styles/app/employee/list";
+/* Employee List */
+@import "styles/app/employee/employee-filters";
+/* Employee Filters List */
+@import "styles/app/org/ie";
+/* org */
+@import "styles/app/editor/task-editor";
+@import "styles/app/affiliate/affiliate";
+/* partner module */
+
+//Admin Login
+@import "styles/app/login/thankYou";
+/* Thank You Page */
+@import "styles/app/login/form";
+/* Login Page Form */
+@import "styles/components/modal";
+/* Modal */
+// Account Left Side
+@import "styles/common/components/loginLayout";
+@import "styles/common/country code/countrySelectDropdown";
+@import "styles/common/components/rightCircle";
+@import "styles/common/components/skeleton";
+@import "styles/common/components/app-header";
+@import "styles/common/components/bankdetails";
+@import "styles/common/sideBar/sidebar";
+@import "styles/common/sideBar/settings";
+@import "styles/common/access level/access-levels";
+@import "styles/common/userDetailsPopup";
+@import "styles/common/rightSideBar";
+@import "styles/common/error-pages";
+
+// Organization Details
+@import "styles/orgDetails/orgDetails";
+@import "styles/orgDetails/importOrg";
+@import "styles/orgDetails/orgSetting";
+
+// External Package — react-date-range CSS imported in index.jsx
+@import "~video-react/styles/scss/video-react"; /* video player */
+
+//Reports
+@import "styles/common/reports/reports";

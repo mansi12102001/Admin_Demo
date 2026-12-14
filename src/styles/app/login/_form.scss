@@ -1,0 +1,144 @@
+//Admin Login Page
+.u_login {
+  background: $u_white;
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  @include mediaQuery($extraLarge) {
+    overflow: auto;
+    flex-direction: column;
+  }
+
+  //Admin Login Page Left Side
+  &-left {
+    @include mediaQuery($extraLarge) {
+      height: 200px;
+      width: 100%;
+    }
+
+    &-content {
+      background: $u_blue;
+      height: 100%;
+      display: grid;
+      @include mediaQuery($extraLarge) {
+        display: block;
+      }
+    }
+
+  }
+
+  //Admin Login Page Right Side
+  &-right {
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+    @include mediaQuery($extraLarge) {
+      max-width: 100%;
+      flex: 1 1 auto;
+      height: auto;
+    }
+
+    .u_form {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+
+      &-inner {
+        border-radius: 10px;
+        max-width: 500px;
+        width: 100%;
+        z-index: 2;
+        padding: 20px;
+
+        .u_login-btn {
+          text-align: center;
+          outline: none;
+          background: $u_blue;
+          border-radius: 3px;
+          height: 49px;
+          border: 1px solid $u_blue;
+          @include transition(all 0.5s);
+          @include defaultFontStyle(500, 16, 20, $u_white);
+
+          &:hover {
+            color: $u_white;
+            box-shadow: 0px 8px 25px #71a9e68c;
+          }
+        }
+
+        .u_forgot-password {
+          font-family: SF UI Text;
+          //margin: 36px 0;
+          display: flex;
+          justify-content: flex-end;
+          @include defaultFontStyle(500, 16, 19, $u_blue);
+          @include mediaQuery($extraLarge) {
+            margin-top: 15px;
+          }
+
+          span:hover {
+            cursor: pointer;
+            color: $u_black;
+            @include backgroundOpacity($u_white, 0.15);
+          }
+        }
+
+        .u_error_message {
+          @include defaultFontStyle(500, 14, 19, $u_pastelred);
+        }
+
+        .u_btn-loader {
+          pointer-events: none;
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          -webkit-transform: translate(-50%, -50%);
+        }
+
+        .u_send-code {
+          margin-top: 35px;
+          @include defaultFontStyle(500, 16px, 19px, $u_font);
+
+          span {
+            color: $u_blue;
+            font-weight: 700;
+            transition: all 0.3s linear;
+            -webkit-transition: all 0.3s linear;
+            -moz-transition: all 0.3s linear;
+            -ms-transition: all 0.3s linear;
+
+            &:hover {
+              color: $u_font;
+              text-decoration: underline;
+
+              .u_fill {
+                fill: $u_font;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// SCROLLBAR
+/* width */
+::-webkit-scrollbar {
+  //width: 3px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0);
+}
+
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+}
+

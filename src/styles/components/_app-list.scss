@@ -1,0 +1,16 @@
+.u_app {
+  .u_app-details {
+    .u_app-heading {
+      background-color: $u_thead_bg;
+      border-top: 1px solid $u_darkborder;
+      border-bottom: 1px solid $u_darkborder;
+      position: sticky;
+      top: 0;
+      z-index: 1;
+
+      h2 {
+        @include defaultFontStyle(700, 16, 18, $u_title);
+      }
+    }
+  }
+}

@@ -1,0 +1,256 @@
+// daterangepicker
+body {
+  .u_daterangepicker {
+    border: 1px solid $u_lightborder;
+
+    // Tooltip
+    &-content {
+      max-width: 100%;
+      padding: 0;
+      box-shadow: none;
+      margin-top: 10px;
+      z-index: 100000111 !important;
+
+      div svg path {
+        fill: $u_lightborder;
+      }
+    }
+
+    // Buttons
+    .rdrStaticRange {
+      &:focus {
+        .rdrStaticRangeLabel {
+          background: $u_white;
+        }
+      }
+
+      &:hover, &.rdrStaticRangeSelected {
+        .rdrStaticRangeLabel {
+          background: $u_darkborder;
+        }
+      }
+    }
+
+    .rdrDateRangePickerWrapper {
+      box-shadow: 0px 25px 25px rgba(0, 0, 0, 0.15);
+      border-radius: 5px;
+    }
+
+    // Range
+    .rdrDefinedRangesWrapper {
+      width: 190px;
+      @include mediaQuery($desktop) {
+        width: 160px;
+      }
+      @include customMaxMedia(576) {
+        width: 200px;
+      }
+
+      .rdrStaticRangeLabel, .rdrInputRange {
+        padding: 10px;
+        color: $u_title;
+
+        span {
+          color: $u_title;
+        }
+      }
+
+      .rdrInputRangeInput {
+        border: 1px solid $u_lightborder;
+        color: $u_title;
+      }
+    }
+
+    // Inputs
+    .rdrDateDisplayWrapper {
+      background: $u_datepicker_bg;
+
+      .rdrDateDisplayItem {
+        border: 1px solid $u_darkborder;
+        box-shadow: none;
+        border-radius: 5px;
+
+        input {
+          @include defaultFontStyle(500, 12, 14, $u_font);
+        }
+      }
+    }
+
+    // Month and year
+    .rdrMonthAndYearWrapper {
+      height: 50px;
+      padding-top: 0;
+
+      .rdrMonthPicker, .rdrYearPicker {
+        select {
+          @include defaultFontStyle(500, 12, 14, $u_title);
+          background-color: rgba(0, 0, 0, 0.05) !important;
+          text-align: left;
+
+          option {
+            @include defaultFontStyle(500, 12, 14, $u_title);
+          }
+        }
+      }
+    }
+
+    // Month calendar
+    .rdrMonths {
+      .rdrMonth {
+        width: 23em;
+        padding-bottom: 10px;
+
+        @include mediaQuery($desktop) {
+          width: 20em;
+        }
+
+        .rdrDay {
+          @include mediaQuery($desktop) {
+            height: 30px;
+          }
+        }
+      }
+
+      .rdrMonthName {
+        @include defaultFontStyle(600, 14, 16, $u_title);
+        padding: 15px 5px;
+        @include mediaQuery($desktop) {
+          padding: 10px 5px;
+          @include mediaFontStyle(12, 14);
+        }
+      }
+
+      .rdrWeekDays {
+        padding: 10px 0;
+
+        span {
+          @include defaultFontStyle(600, 12, 14, $u_title);
+          text-transform: uppercase;
+          @include mediaQuery($desktop) {
+            text-transform: capitalize;
+          }
+        }
+      }
+    }
+
+    // Next/Prev Button
+    .rdrNextPrevButton {
+      background: $u_font;
+
+      i {
+        border-color: transparent transparent transparent $u_white;
+      }
+
+      &.rdrPprevButton {
+        i {
+          border-color: transparent $u_white transparent transparent;
+        }
+      }
+    }
+
+    // Day
+    .rdrDateRangeWrapper {
+
+      @include customMaxMedia(576) {
+        display: none;
+      }
+
+      .rdrDay {
+        &Today {
+          .rdrStartEdge {
+            background: $u_blue !important;
+          }
+        }
+
+        &Passive {
+          opacity: 0.5;
+        }
+
+        &Number {
+          span {
+            color: $u_font;
+
+            &:after {
+              content: none;
+            }
+          }
+        }
+      }
+
+      .rdrInRange, .rdrStartEdge, .rdrEndEdge, .rdrDayHovered {
+        color: $u_blue !important;
+      }
+
+      .rdrDayStartPreview, .rdrDayInPreview, .rdrDayEndPreview {
+        border-color: $u_blue;
+      }
+    }
+
+  }
+  .u_dateRange-tooltip-content {
+    max-width: unset !important;
+    padding: 0 !important;
+    box-shadow: unset !important;
+  }
+}
+
+.rdrMonthPicker {
+  select {
+    text-align: left !important;
+  }
+}
+// datepicker
+.u_datepicker {
+  z-index: 5;
+
+  .react-datepicker {
+    border: 1px solid $u_lightborder;
+    box-shadow: 0px 25px 25px rgba(0, 0, 0, 0.15);
+    border-radius: 5px;
+    position: initial;
+
+    &-popper {
+      z-index: 999;
+
+      &[data-placement^="bottom"] {
+        margin-top: 5px;
+      }
+    }
+
+    &__navigation {
+      background: $u_font;
+      width: 20px;
+      height: 20px;
+      border: none;
+      background-size: cover;
+      border-radius: 50%;
+      outline: none;
+      display: flex;
+      font-size: 0;
+      border: none !important;
+      @include mediaQuery($ipad) {
+        width: 25px;
+        height: 25px;
+      }
+
+      &:disabled {
+        opacity: 0.5;
+      }
+
+      &:before {
+        content: "";
+        background: url("/images/datepicker/nav-arrows.svg") no-repeat center center;
+        width: 7px;
+        height: 12px;
+        display: block;
+        margin: auto;
+      }
+
+      &.react-datepicker__navigation--previous {
+        transform: rotate(180deg);
+        right: 40px;
+        left: unset;
+      }
+    }
+  }
+}

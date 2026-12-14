@@ -1,0 +1,30 @@
+.u_round-img {
+  @include mediaQuery($mobileSmall) {
+    display: none;
+  }
+
+  .u_right-round-top {
+    top: 0;
+    right: 0;
+    //z-index: -1;
+  }
+
+  .u_right-round-bottom {
+    transform: rotate(-180deg);
+    bottom: 0;
+    left: 0;
+    //z-index: -1;
+  }
+
+  .u_right-dot-top {
+    top: 0;
+    left: 0;
+    //z-index: -1;
+  }
+
+  .u_right-dot-bottom {
+    bottom: 0;
+    right: 0;
+    //z-index: -1;
+  }
+}

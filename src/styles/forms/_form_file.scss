@@ -1,0 +1,74 @@
+// From choose-input common
+.u_choose-input {
+  position: relative;
+  display: inline-block;
+
+  &-upload {
+    width: .1px;
+    height: .1px;
+    opacity: 0;
+    overflow: hidden;
+    position: absolute;
+    z-index: -1;
+  }
+
+  .u_header-icon-inner {
+    @include square(36px);
+  }
+
+  &.u_choose-input-lable {
+    .u_header-icon-inner {
+      width: 115px;
+      @include defaultFontStyle(700, 11, 12, $u_font);
+
+      svg {
+        margin-left: 0;
+        margin-right: 5px;
+      }
+
+      &:hover {
+        color: $u_blue;
+      }
+    }
+  }
+}
+
+// Preview Attach File
+.u_preview_attach {
+  border: 1px solid $u_lightborder;
+  padding: 15px;
+  border-radius: 5px;
+  margin-right: 5px;
+  width: 186px;
+  background: $u_datepicker_bg;
+
+  p {
+    @include mediaFontStyle(14, 16);
+    color: $u_darkblue;
+  }
+}
+
+// New Round Attach File
+.u_attach-more {
+  position: relative;
+  opacity: 0.5;
+  border: 2px dashed $u_font;
+  border-radius: 10px;
+  @include square(60px);
+  display: flex;
+  cursor: pointer;
+
+  &-input {
+    font-size: 1rem;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+  }
+
+  &:hover {
+    opacity: 1;
+  }
+}

@@ -1,0 +1,179 @@
+// Pagination
+.u_pagination {
+  display: flex;
+  padding: 10px 20px;
+  border-top: 1px solid $u_lightborder;
+  align-items: center;
+  justify-content: flex-end;
+  @include mediaQuery($desktop) {
+    padding: 10px 15px;
+    align-items: center;
+  }
+
+  &-title {
+    @include defaultFontStyle(400, 14, 16, $u_title);
+    @include mediaQuery($desktop) {
+      @include mediaFontStyle(12, 14);
+    }
+  }
+
+  // Pagination Records
+  &-record-wpr {
+    width: 70px;
+    margin-right: 25px;
+    @include mediaQuery($desktop) {
+      width: 65px;
+      margin-right: 15px;
+    }
+  }
+
+  .u_record {
+    &__control {
+      cursor: pointer;
+      background-color: $u_white;
+      border: 1px solid $u_lightborder;
+      border-radius: 5px;
+      min-height: unset;
+      padding: 8.4px 0;
+      box-shadow: none;
+
+      .u_record__placeholder, .u_record__single-value, .u_record__input {
+        @include defaultFontStyle(500, 14, 16, $u_font);
+        margin: 0;
+        @include mediaQuery($desktop) {
+          @include mediaFontStyle(12, 14);
+        }
+      }
+
+      &:hover {
+        border-color: $u_lightborder;
+      }
+
+      .u_record__value-container {
+        padding: 2px 10px;
+      }
+    }
+
+    &__indicators {
+      display: flex;
+      margin-right: 5px;
+
+      .u_record__dropdown-indicator, .u_record__clear-indicator {
+        background: url('/images/down-arrow.svg') no-repeat center center;
+        width: 14px;
+        height: 8px;
+        margin: auto 5px 3px;
+        padding: 0;
+        transform: rotate(180deg);
+        @include mediaQuery($desktop) {
+          width: 10px;
+          height: 6px;
+          background-size: 100% 100%;
+        }
+
+        svg {
+          display: none;
+        }
+      }
+
+      .u_record__indicator-separator {
+        display: none;
+      }
+    }
+
+    &__menu {
+      z-index: 101;
+      margin-bottom: -33px;
+      background: $u_white;
+      border: 1px solid #C2C5D0;
+      box-shadow: 0 25px 25px rgba($u_black, 0.15);
+      border-radius: 5px 5px 0 0;
+
+      .u_record__menu-list {
+        padding: 0;
+
+        .u_record__option {
+          @include defaultFontStyle(500, 14, 16, $u_font);
+          text-transform: uppercase;
+          padding: 8px 10px;
+          cursor: pointer;
+          @include mediaQuery($desktop) {
+            @include mediaFontStyle(12, 14);
+          }
+
+          &--is-selected {
+            color: $u_white;
+          }
+        }
+      }
+    }
+  }
+
+
+  // Pagination Links
+  li {
+    list-style: none;
+
+    &.disabled {
+      a {
+        cursor: not-allowed;
+
+        svg {
+          opacity: 0.3;
+        }
+      }
+    }
+  }
+
+  &-link {
+    border: 1px solid $u_lightborder;
+    border-radius: 5px;
+    @include square(30px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 5px;
+    cursor: pointer;
+    @include defaultFontStyle(700, 12, 14, $u_font);
+    @include mediaQuery($desktop) {
+      @include square(28px);
+    }
+
+    &-active, &:hover {
+      background: $u_blue;
+      color: $u_white;
+    }
+
+    svg {
+      @include mediaQuery($desktop) {
+        width: 9px;
+        height: 12px;
+      }
+    }
+
+    &-previous {
+      &:hover {
+        background: transparent;
+      }
+    }
+
+    &-next {
+      &:hover {
+        background: transparent;
+      }
+    }
+
+    &-break {
+      width: 40px;
+    }
+  }
+
+
+}
+.u_custom-pagination {
+  .u_pagination-link-previous {
+    svg {
+      transform: rotate(180deg);
+    }
+  }
+}

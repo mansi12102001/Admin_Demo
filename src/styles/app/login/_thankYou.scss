@@ -1,0 +1,33 @@
+
+.send {
+  margin-top: 40px;
+}
+
+.u_thankyou {
+  margin: 0 43px 0 43px;
+  padding: 100px 0 78px 0;
+  background: $u_white;
+  border-radius: 10px;
+
+  &-heading {
+    text-align: center;
+    margin: 30px 0;
+    @include defaultFontStyle(500, 34, 41, $u_title);
+
+  }
+
+  &-msg {
+    max-width: 535px;
+    width: 100%;
+    //padding-bottom: 78px;
+    text-align: center;
+    @include defaultFontStyle(500, 16, 19, $u_font);
+  }
+}
+
+.u_reset-login {
+  padding-top: 20px;
+  display: block;
+  color: $u_blue;
+  font-weight: bold;
+}

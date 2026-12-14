@@ -1,0 +1,273 @@
+// Filter Options
+.u_filters {
+  flex-shrink: 0;
+  position: relative;
+
+  .u_date-close {
+    position: absolute;
+    right: 10px;
+    top: 12px;
+  }
+
+  &-container {
+    display: block;
+    padding: 10px 30px 10px 15px;
+    border: 1px solid $u_darkborder;
+    border-radius: 3px;
+    height: 40px;
+    background-color: $u_white;
+    @include mediaQuery($desktop) {
+      height: 36px;
+      //padding: 10px;
+    }
+
+    p {
+      @include defaultFontStyle(500, 12, 14, $u_font);
+    }
+  }
+
+  .u_select {
+    text-transform: capitalize;
+
+    &__control {
+      width: 170px;
+      background: $u_white;
+      @include mediaQuery($desktop) {
+        padding: 4px 0;
+        min-height: 36px;
+      }
+
+      .u_select__value-container {
+        @include mediaQuery($desktop) {
+          padding: 2px 10px;
+        }
+      }
+
+    }
+  }
+
+  &-search {
+    input {
+      &.u_input {
+        width: 230px;
+        padding: 10px 30px;
+        background: url("/images/search-icon.svg") no-repeat center left 8px;
+        background-color: $u_white;
+
+        &:focus {
+          width: 230px;
+        }
+      }
+    }
+
+    // delete icon at filter
+    .u_delete-icon {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 1;
+      line-height: 0;
+    }
+
+    .u_select {
+      &__control {
+        width: 200px !important;
+        background: url("/images/search-icon.svg") no-repeat center left 8px;
+        background-color: $u_white;
+        padding-left: 15px;
+        @include mediaQuery($desktop) {
+          width: 230px !important;
+        }
+      }
+
+      &__option,
+      &__single-value {
+        word-break: break-all;
+
+        p {
+          @include defaultFontStyle(500, 12, 14, $u_title);
+          padding-left: 0 !important;
+        }
+      }
+    }
+  }
+
+  &-searchbar {
+    position: relative;
+
+    input {
+      width: 110px;
+      padding: 12px 30px 12px 30px;
+      background: url("/images/search-icon.svg") no-repeat center left 8px;
+      background-color: $u_white;
+      border: 1px solid $u_darkborder;
+      border-radius: 3px;
+      @include defaultFontStyle(400, 12, 14, $u_font);
+      transition: 0.25s linear;
+      @include mediaQuery($desktop) {
+        padding: 10px 30px 10px 30px;
+      }
+
+      &:focus,
+      &.active,
+      &:hover,
+      &:not([value=""]) {
+        width: 230px;
+      }
+    }
+
+    // delete icon at filter
+    .u_delete-icon {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 1;
+      line-height: 0;
+    }
+  }
+
+  // Date range
+  &-daterange {
+    max-width: 230px;
+    width: 100%;
+  }
+
+  // Select Employee All filters
+  &.u_filters-employee {
+    .u_select {
+      &__control {
+        width: 260px;
+      }
+    }
+  }
+
+  // Select Employee Name
+  &-employee {
+    .u_select__option {
+      p {
+        font-size: 1.2rem;
+        line-height: 1.4rem;
+        color: $u_title;
+        margin-left: 10px;
+        text-transform: capitalize;
+      }
+    }
+  }
+
+  // Datepicker
+  .u_datepicker {
+    .react-datepicker__input-container {
+      input {
+        background-color: $u_white;
+        padding: 12px 15px;
+        border-radius: 3px;
+        @include mediaQuery($desktop) {
+          padding: 10px;
+          background-size: 18px;
+        }
+
+        &:not([value=""]) {
+          //background-image: url("./../images/datepicker/calendar-icon-blue.svg");
+          background-color: rgba($u_blue, 0.1);
+          border-color: $u_blue;
+          color: $u_blue;
+        }
+
+      }
+    }
+  }
+
+  .u_btn {
+    min-width: 110px;
+  }
+}
+
+.u_filters-daterange-active {
+  border-color: $u_blue;
+  background: rgba($u_blue, 0.1);
+
+  .u_calendar-icon {
+    margin-right: 10px;
+
+    svg {
+      @include mediaQuery($desktop) {
+        height: 18px;
+        width: 18px;
+      }
+    }
+  }
+
+  p {
+    color: $u_blue;
+  }
+}
+
+.u_filters-select-active {
+  .u_select__control {
+    border-color: $u_blue;
+    background: rgba($u_blue, 0.1);
+
+    .u_select__single-value {
+      color: $u_blue;
+    }
+
+    .u_select__value-container {
+      .u_select__single-value {
+        p {
+          color: $u_blue;
+        }
+      }
+    }
+
+    .u_select__indicators {
+      .u_select__clear-indicator {
+        background-image: url("/images/close-icon-blue.svg");
+      }
+
+      .u_select__dropdown-indicator {
+        background-image: url("/images/down-arrow-blue.svg");
+      }
+    }
+  }
+
+  .u_icon-rollover {
+    background: rgba($u_blue, 0.1);
+    border-color: $u_blue;
+
+    .u_fill {
+      fill: $u_blue;
+    }
+  }
+}
+
+//
+.u_plain-download-icon {
+  .u_filters-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    transition: 0.25s ease all;
+    cursor: pointer;
+    border: 0;
+
+    .u_fill {
+      fill: $u_blue;
+    }
+  }
+}
+
+// for small selectbox in filter
+.u_select-100 {
+  .u_select__control {
+    width: 100px;
+  }
+}
+
+.u_select-140 {
+  .u_select__control {
+    width: 140px;
+  }
+}

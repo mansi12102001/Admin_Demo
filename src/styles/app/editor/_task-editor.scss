@@ -1,0 +1,223 @@
+//task editor
+.u_editor {
+  background: $u_white;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid $u_darkborder;
+  border-radius: 5px;
+  //  toolbar
+  .ql-toolbar {
+    order: 2;
+    height: 0;
+    overflow: hidden;
+    padding: 0 !important;
+    border-width: 0 !important;
+    @include mediaQuery($screen-768) {
+      display: none;
+    }
+    //transition: 0.35S height, 0.35s padding;
+    //for remove extra space in toolbar icons
+    .ql-formats {
+      margin-right: 0 !important;
+    }
+  }
+
+  //  container
+  .ql-container {
+    order: 1;
+    border-radius: 3px;
+    border: 1px solid transparent !important;
+    min-height: 80px;
+
+    &:hover, &:focus {
+      border-color: $u_darkborder !important;
+    }
+
+    @include mediaQuery($screen-768) {
+      min-height: 100px;
+    }
+
+    //editor
+    .ql-editor {
+      padding: 10px;
+
+      * {
+        font-size: 1.4rem;
+        line-height: 1.8rem;
+        color: $u_title;
+        word-break: break-word; // for https://pms.ubsapp.com/NLgyWdldGw/2/list/tWYDF091wF
+      }
+
+      p, ol, ul, pre, blockquote, h1, h2, h3, h4, h5, h6, li {
+        margin-bottom: 10px;
+        color: $u_title;
+        font-family: 'Mulish', sans-serif;
+      }
+
+      a, a * {
+        font-weight: normal;
+        color: $u_blue !important;
+        word-break: break-all; //     word-break: break-all; for link break in 2nd line in bulllet
+      }
+
+      //  ul & ol
+      ol, ul {
+        padding-left: 0px;
+
+        li {
+          //word-break: break-all;
+          margin-bottom: 0;
+        }
+      }
+
+      // pre
+      pre {
+        font-family: monospace;
+        background: $u_white !important;
+        color: $u_title !important;
+        margin-top: 0;
+      }
+
+      //  css for mention
+      .mention {
+        background-color: transparent;
+        height: unset;
+        width: unset;
+        color: $u_blue;
+        font-weight: 700;
+        cursor: pointer;
+        padding: 0;
+
+        span {
+          margin: 0;
+        }
+      }
+    }
+
+    // dynamic max height in all-activity-box
+    &#editor-activity {
+      .ql-editor {
+        max-height: 300px;
+        overflow-y: auto;
+        @include mediaQuery($screen-768) {
+          padding-bottom: 35px;
+        }
+      }
+    }
+  }
+
+  //  tooltip
+  .ql-tooltip {
+    z-index: 1;
+  }
+
+  //  is focus
+  &-focus {
+    //  toolbar
+    .ql-toolbar {
+      overflow: unset;
+      height: unset;
+      padding: 8px !important;
+      border-width: 1px !important;
+      //transition: 0.35S height, 0.35s padding;
+    }
+
+    .ql-container {
+      border-color: $u_darkborder !important;
+      border-bottom: 0 !important;
+      border-bottom-right-radius: 0;
+      border-bottom-left-radius: 0;
+      @include mediaQuery($screen-768) {
+        border-bottom: 1px solid $u_darkborder !important;
+      }
+
+    }
+    .u_editor-btn{
+      position: absolute;
+      right: 10px;
+      bottom: 7px;
+      display: flex;
+      z-index: 1000; /* Ensure buttons appear above other content */
+      @include mediaQuery($screen-768){
+        bottom: 4px;
+      }
+      .u_btn{
+        font-weight: normal;
+        font-size: 1.2rem;
+        line-height: 1.4rem;
+        padding: 2px 10px;
+        margin-left: 10px;
+        width: 100px;
+        height: 30px;
+        svg {
+          @include mediaQuery($screen-1366){
+            width: 12px;
+          }
+        }
+      }
+    }
+  }
+
+  //  for all-activity-box editor
+  &-activity {
+    //  container
+    .ql-container {
+      border: 1px solid $u_darkborder !important;
+    }
+
+    .u_editor-btn {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      display: flex;
+      @include mediaQuery($screen-768) {
+        bottom: 6px;
+      }
+
+      .u_btn {
+        font-weight: normal;
+        font-size: 1.2rem;
+        line-height: 1.4rem;
+        padding: 5px 10px;
+        margin-left: 10px;
+        @include mediaQuery($screen-1366) {
+          min-width: 30px;
+          padding: 5px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          &:before, &:after {
+            content: none;
+          }
+        }
+
+        svg {
+          @include mediaQuery($screen-1366) {
+            width: 12px;
+          }
+
+        }
+      }
+    }
+  }
+}
+
+body {
+  //   mentions
+  .ql-mention-list-container {
+    border-color: $u_darkborder;
+    z-index: 1000002;
+
+    .ql-mention-list {
+      &-item {
+        padding: 10px;
+        font-size: 1.4rem;
+        line-height: 1.4rem;
+
+        &.selected, &:hover {
+          @include backgroundOpacity($u_blue, 0.15);
+        }
+      }
+    }
+  }
+}

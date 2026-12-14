@@ -1,0 +1,163 @@
+// overlay
+.u_side-modal-overlay {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  top: 0;
+  left: 0;
+  @include backgroundOpacity($u_black, 0.65);
+}
+
+// browse channel sidemodal
+.u_browse-channel-modal {
+  .u_side-modal-body {
+    height: 100%;
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 1px;
+
+    .u_channel-search {
+      padding: 10px 15px;
+
+      .u_search-bar {
+        flex: 1;
+      }
+    }
+
+    .u_channel-name {
+      flex: 1;
+      padding: 0 15px;
+
+      h3 {
+        font-size: 1.4rem;
+        line-height: 1.6rem;
+        color: $u_title;
+        margin-bottom: 3px;
+      }
+
+      p {
+        font-size: 1.2rem;
+        line-height: 1.4rem;
+        font-weight: normal;
+      }
+    }
+
+    .u_channel-button {
+      .u_btn {
+        border-radius: 3px;
+        border: 0;
+        color: $u_white;
+        font-size: 1.4rem;
+        font-weight: normal;
+        padding: 8px 15px;
+      }
+
+      .u_leave-btn {
+        background: $u_pastelred;
+      }
+
+      .u_join-btn {
+        background: $u_green;
+      }
+    }
+  }
+}
+
+.u_search p, {
+  font-size: 14px;
+}
+
+.u_select__menu-portal {
+  z-index: 9999 !important;
+}
+
+// invite people modal
+.u_invite-modal {
+  .u_invite-inner {
+
+    height: 100%;
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 1px;
+
+    .u_invite-title {
+      font-weight: 500;
+      font-size: 1.6rem;
+      line-height: 1.8rem;
+      margin-bottom: 10px;
+    }
+
+    .u_invite-description {
+      font-weight: normal;
+      font-size: 1.4rem;
+      line-height: 1.6rem;
+      margin-bottom: 15px;
+    }
+
+    .u_invite-btn {
+      color: $u_blue;
+
+      span {
+        user-select: none;
+      }
+    }
+
+    .u_members-input {
+      padding: 5px 15px 15px 15px;
+    }
+
+    .u_search-section {
+      margin-bottom: 15px;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    .u_remove-icon {
+      position: absolute;
+      top: 50%;
+      right: 10px;
+      transform: translateY(-50%);
+      line-height: 0;
+      cursor: pointer;
+    }
+  }
+}
+
+// forward message modal
+.u_forward-message-modal {
+  .u_user-image {
+    position: relative;
+    width: 36px;
+    margin: auto;
+  }
+}
+
+// ready by popup
+.u_readby-popup {
+  .u_readdby-btn {
+    border-bottom: 1px solid $u_chat_bg;
+
+    li {
+      margin: 0 2.5px;
+    }
+  }
+
+  .u_side-modal-body, .u_popup-body {
+    height: 100%;
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 1px;
+
+    .u_total-user {
+      padding: 10px 15px;
+      @include defaultFontStyle(600, 14, 18, $u_title);
+      border-bottom: 1px solid $u_chat_bg;
+    }
+  }
+}

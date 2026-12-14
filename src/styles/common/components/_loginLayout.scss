@@ -1,0 +1,275 @@
+body {
+  background: $u_bg;
+}
+
+.u_account {
+  max-width: 700px;
+  width: 100%;
+  @include mediaQuery($extraLarge) {
+    max-width: 100%;
+    //height: auto;
+    flex-direction: column;
+    overflow: auto;
+  }
+
+  &-inner {
+
+    &__image {
+      min-height: 100vh;
+      background: url("/images/images/u-bg.svg") $u_title;
+      padding: 50px;
+      display: flex;
+      flex-direction: column;
+      @include customMaxMedia(1536) {
+        padding: 20px;
+      }
+      @include mediaQuery($extraLarge) {
+        max-width: 100%;
+        min-height: unset;
+        padding: 20px;
+      }
+      @include mediaQuery($extraLarge) {
+        padding: 15px;
+      }
+
+      .u_logo-top {
+        margin: 0 auto 20px auto;
+        @include customMaxMedia(1536) {
+          width: 40px;
+        }
+      }
+
+      .u_process-image {
+        flex: 1 1 auto;
+
+        .u_product {
+          position: relative;
+          border: 2px dashed $u_font;
+          border-radius: 50%;
+          align-items: center;
+          justify-content: center;
+          display: flex;
+          width: 283px;
+          height: 283px;
+          @include mediaQuery($extraLarge) {
+            display: none;
+          }
+
+          .u_product-hrms {
+            position: absolute;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: $u_title;
+            border: 2px dashed $u_font;
+            border-radius: 50%;
+            width: 51px;
+            height: 51px;
+            animation: 20s infinite linear;
+            animation-name: u_hrmsAnimate;
+
+            svg {
+              box-shadow: -1px 5px 6px 1px rgba(96, 177, 88, 0.23);
+              border-radius: 50%;
+            }
+          }
+
+          .u_product-pms {
+            position: absolute;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: $u_title;
+            border: 2px dashed $u_font;
+            border-radius: 50%;
+            width: 51px;
+            height: 51px;
+            animation: 20s infinite linear;
+            animation-name: u_pmsAnimate;
+
+            svg {
+              box-shadow: -1px 5px 6px 1px rgba(96, 177, 88, 0.23);
+              //border-radius: 50%;
+            }
+          }
+
+          .u_product-chat {
+            position: absolute;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: $u_title;
+            border: 2px dashed $u_font;
+            border-radius: 50%;
+            width: 51px;
+            height: 51px;
+            animation: 20s infinite linear;
+            animation-name: u_chatAnimate;
+
+            svg {
+              box-shadow: -1px 5px 6px 1px rgba(96, 177, 88, 0.23);
+              border-radius: 50%;
+            }
+          }
+
+          .u_logo-center {
+            position: absolute;
+            background-color: $u_title;
+            width: 100px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid $u_font;
+            border-radius: 50%;
+            box-shadow: 0px 0px 80px #12192F;
+          }
+        }
+      }
+    }
+
+    .u_left-text {
+      position: relative;
+      @include mediaQuery($extraLarge) {
+        padding: 0 40px;
+      }
+      @include mediaQuery($extraLarge) {
+        display: none;
+      }
+
+      .u_left-text-inner {
+        list-style: none;
+        column-count: 2;
+        margin-top: 10px;
+
+        li {
+          display: flex;
+          align-items: center;
+          list-style: none;
+          padding-top: 15px;
+          padding-left: 5px;
+          @include defaultFontStyle(500, 14, 17, $u_white);
+          @include customMaxMedia(1536) {
+            @include mediaFontStyle(12, 18)
+          }
+          @include customMaxMedia(1124) {
+            @include mediaFontStyle(10, 16)
+          }
+
+          span {
+            padding-right: 10px;
+            display: flex;
+          }
+        }
+
+      }
+    }
+
+    &__text {
+      text-align: center;
+
+      h2, p {
+        color: $u_white;
+      }
+
+      .u_border-header {
+        text-align: center;
+
+        &:after {
+          right: 0;
+          margin: 0 auto;
+        }
+      }
+
+    }
+
+  }
+}
+
+// BUTTON LOADER
+.u_btn-loader {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  -webkit-transform: translate(-50%, -50%);
+}
+
+/* Signup Button Top */
+.u_send-code {
+  @include defaultFontStyle(500, 16, 19, $u_font);
+
+  span {
+    color: $u_blue;
+    font-weight: 700;
+    transition: all 0.3s linear;
+    -webkit-transition: all 0.3s linear;
+    -moz-transition: all 0.3s linear;
+    -ms-transition: all 0.3s linear;
+
+    &:hover {
+      color: $u_font;
+      text-decoration: underline;
+
+      .u_fill {
+        fill: $u_font;
+      }
+    }
+  }
+}
+
+
+// RESET PASSWORD
+.u_reset-content {
+  ul {
+    li {
+      @include defaultFontStyle(500, 14, 18, $u_font);
+      list-style: none;
+      padding-right: 30px;
+      margin-bottom: 10px;
+    }
+  }
+}
+
+
+@keyframes bg_animate {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -15px, 0);
+  }
+}
+
+// HRMS ANIMATION
+@keyframes u_hrmsAnimate {
+  from {
+    transform: rotate(0deg) translateY(140px) rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg) translateY(140px) rotate(-360deg);
+  }
+}
+
+
+// PMS ANIMATION
+
+@keyframes u_pmsAnimate {
+  from {
+    transform: rotate(0deg) translateX(-110px) translateY(-80px) rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg) translateX(-110px) translateY(-80px) rotate(-360deg);
+  }
+}
+
+// CHAT ANIMATION
+
+@keyframes u_chatAnimate {
+  from {
+    transform: rotate(0deg) translateX(110px) translateY(-80px) rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg) translateX(110px) translateY(-80px) rotate(-360deg);
+  }
+}

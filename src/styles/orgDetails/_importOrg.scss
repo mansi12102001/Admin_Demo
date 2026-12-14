@@ -1,0 +1,103 @@
+.u_org-details {
+  border: 1px solid #E8EAF2;
+  border-radius: 5px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+
+  .u_org-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: $u_thead_bg;
+
+    h2 {
+      @include defaultFontStyle(900, 16, 18, $u_title);
+    }
+  }
+
+  .u_org-dashboard {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 15px;
+
+    &-inner {
+      padding-right: 40px;
+      padding-left: 30px;
+    }
+
+    .u_import-note {
+      @include customMaxMedia(1800) {
+        display: block !important;
+      }
+    }
+  }
+
+  &:-moz-drag-over {
+    background: black;
+  }
+}
+
+
+//DATA IMPORT WIZARD
+
+.u_upload-photo {
+  border: 2px dashed $u_blue;
+  border-radius: 5px;
+  flex: 1 1;
+
+  .u_upload-photo-inner {
+    text-align: center;
+    //height: 100%;
+    //border-right: 1px solid $u_font;
+    @include defaultFontStyle(500, 16, 18, $u_font);
+
+    label {
+      @include defaultFontStyle(500, 14, 16, $u_white);
+      background: $u_blue;
+      border-radius: 3px;
+      padding: 8px 16px;
+
+      input[type="file"] {
+        cursor: pointer;
+        font-size: 1rem;
+        position: absolute;
+        left: 0;
+        top: 0;
+        opacity: 0;
+        width: 100%;
+        height: 100%;
+        visibility: hidden;
+      }
+    }
+  }
+
+  .u_header-icon-inner {
+    margin: 0 auto;
+    @include defaultFontStyle(500, 12, 18, $u_font);
+  }
+}
+
+.u_successfully {
+  background-color: #e7f3e6;
+
+  h5 {
+    color: $u_green;
+  }
+}
+
+.u_bg-red {
+  //border-bottom: 1px solid $u_pastelred;
+
+  table {
+    thead {
+      tr {
+        th, td {
+          background-color: #ffdfdd;
+          color: $u_pastelred;
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,247 @@
+// Settings
+.u_settings {
+  &-layout {
+    //padding: 17px 15px;
+
+    &.u_row-layout {
+      height: 100%;
+      display: flex;
+      flex: 1 1 auto;
+      min-height: 1px;
+      flex-direction: row;
+    }
+  }
+
+  // Left sidebar
+  &-left-sidebar {
+    max-width: 270px;
+    width: 100%;
+  }
+
+  // Content
+  &-content {
+    width: calc(100% - 250px);
+    border: 1px solid $u_lightborder;
+    //background-color: $u_white;
+    //border-radius: 5px;
+    //border: 1px solid #e8eaf2;
+    background-color: #ffffff;
+    //display: flex;
+    //justify-content: center;
+    flex: 1 1 auto;
+  }
+  &-plan {
+    width: calc(100% - 250px);
+    //border-radius: 5px;
+    //border: 1px solid $u_lightborder;
+    flex: 1 1 auto;
+  }
+  &-field {
+    border-radius: 5px;
+    border: 1px solid $u_lightborder;
+    background-color: #ffffff;
+    flex: 1 1 auto;
+  }
+
+  // Header
+  &-header {
+    background-color: $u_white;
+    border-radius: 5px 5px 0 0;
+    border-bottom: 1px solid $u_lightborder;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    @include mediaQuery($desktop) {
+      padding: 15px;
+    }
+
+    h5 {
+      @include mediaFontStyle(16, 18);
+      //@include mediaQuery($desktop) {
+      //  @include mediaFontStyle(16, 18);
+      //}
+      span {
+        color: $u_font;
+      }
+    }
+
+    p {
+      font-size: 1.4rem;
+    }
+
+    &-list {
+      .u_btn {
+        min-width: 110px;
+      }
+    }
+  }
+}
+
+//master fileds css
+.u_employee-fields-master {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+
+  .u_table-resource {
+    td,
+    th {
+      text-transform: none;
+    }
+  }
+}
+
+.fields {
+  display: inline-block;
+  padding: 10px 10px;
+  border-radius: 6px;
+  width: 500px;
+}
+
+td:hover .fields {
+  border: 1px solid $u_darkborder;
+}
+
+// Company Logo
+.u_left-company-logo {
+
+  @include mediaQuery($ipad) {
+    margin-bottom: 10px;
+  }
+
+  .u_upload-photo-left {
+    position: relative;
+    max-width: 120px;
+    width: 100%;
+    border-radius: 5px;
+
+    @include mediaQuery($ipad) {
+      margin-bottom: 0;
+    }
+
+    .u_upload-photo-inner {
+      height: 100%;
+      background-color: $u_datepicker_bg;
+      text-align: center;
+      border: 2px dashed $u_darkborder;
+      border-radius: 7px;
+      @include mediaQuery($ipad) {
+        padding: 0;
+      }
+
+      p {
+        line-height: 22px;
+        font-size: 1.3rem;
+      }
+
+      label {
+        position: absolute;
+        opacity: 0;
+        height: 100%;
+        width: 100%;
+      }
+    }
+
+    .u_preview-drag {
+      display: flex;
+      align-items: center;
+      flex-direction: column;
+      justify-content: center;
+      height: 100px;
+      width: 100%;
+    }
+
+    .u_attach-more {
+      position: absolute;
+      opacity: 1;
+      background: $u_datepicker_bg;
+      width: 60px;
+      height: 60px;
+      border-color: $u_darkborder;
+
+      .u_progress-circle {
+        height: 4.5rem;
+        width: 4.5rem;
+      }
+
+      p {
+        line-height: 1.4rem;
+        font-size: 1.2rem;
+      }
+    }
+
+    .u_preview-img {
+      height: 100px;
+      position: relative;
+      width: 100%;
+
+      img {
+        width: 100%;
+        height: 100%;
+        border-radius: 5px;
+        padding: 5px;
+        object-fit: contain;
+      }
+
+      &:before {
+        content: "";
+        width: 100%;
+        position: absolute;
+        height: 100%;
+        left: 0;
+        right: 0;
+        background: $u_black;
+        opacity: 0;
+        border-radius: 5px;
+        transition: all 0.5s;
+      }
+      &-loading {
+        &:before {
+          opacity: 0.6;
+        }
+      }
+
+      .u_profile-document-preview-options {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        opacity: 0;
+        transition: all 0.5s;
+        list-style: none;
+
+        li {
+          list-style: none;
+          background: $u_white;
+          width: 28px;
+          height: 28px;
+          border-radius: 20px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        label {
+          background: transparent;
+          padding: 0;
+          display: flex;
+          position: relative;
+          opacity: 1;
+          align-items: center;
+          justify-content: center;
+        }
+      }
+
+      &:hover {
+        &:before {
+          opacity: 0.5;
+        }
+
+        .u_profile-document-preview-options {
+          opacity: 1;
+        }
+      }
+    }
+  }
+}

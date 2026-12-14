@@ -1,0 +1,49 @@
+.u_company-setting {
+  //min-height: 220px;
+  height: 100%;
+
+  .u_setting-heading {
+    background-color: $u_thead_bg;
+
+    h2 {
+      @include defaultFontStyle(900, 16, 18, $u_title);
+    }
+  }
+
+}
+
+.u_setting-btn {
+  padding: 10px 28px;
+  border-radius: 3px;
+  cursor: pointer;
+
+  &:focus {
+    outline: none;
+  }
+
+  &:hover {
+    box-shadow: 0px 0px 2px 1px rgba(0, 0, 0, 0.2);
+    transition: all 1100ms cubic-bezier(0.19, 1, 0.22, 1);
+
+    &:after {
+      transition: all 1100ms cubic-bezier(0.19, 1, 0.22, 1);
+      left: 120%;
+    }
+
+    &:before {
+      transition: all 1100ms cubic-bezier(0.19, 1, 0.22, 1);
+      right: 120%;
+    }
+  }
+}
+
+.u_last-modify {
+  p, span {
+    @include defaultFontStyle(500, 14, 16, $u_title);
+  }
+
+  &-span {
+    @include defaultFontStyle(500, 12, 14, $u_font);
+    margin-top: 3px;
+  }
+}

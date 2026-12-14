@@ -1,0 +1,21 @@
+// Input with Select Group
+.u_input {
+  &-select-group {
+    .u_input {
+      .u_input-hours {
+        border-radius: 3px 0 0 3px;
+        padding: 11px 5px;
+        text-align: center;
+        @include mediaQuery($desktop) {
+          padding: 12px 5px;
+        }
+      }
+    }
+
+    .u_select {
+      &__control {
+        border-radius: 0 3px 3px 0 !important;
+      }
+    }
+  }
+}

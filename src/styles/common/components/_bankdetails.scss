@@ -1,0 +1,29 @@
+.u_detail-title {
+  position: relative;
+  @include defaultFontStyle(600, 16, 18, $u_title);
+  padding-bottom: 10px;
+
+  &:before {
+    content: '';
+    background: $u_blue;
+    border-radius: 0 20px 20px 0 ;
+    width: 4px;
+    height: 20px;
+    position: absolute;
+    left: -20px
+  }
+}
+
+.u_detail-title-plain {
+  &:before {
+    display: none;
+  }
+}
+
+.u_add-org-btn {
+  span {
+    &:hover {
+      color: $u_blue;
+    }
+  }
+}

@@ -1,0 +1,412 @@
+// user info sidebar
+.u_side{
+  position: absolute;
+  top: 0px;
+  right: 0px;
+  z-index: 10001;
+  display: flex;
+  height: 100%;
+  max-width: 464px;
+
+  &-modal-userinfo {
+    z-index: 101;
+    background: #ffffff;
+  }
+  .u_userinfo-sidebar {
+    height: 100%;
+    display: -webkit-flex;
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 1px;
+
+    .u_userinfo-body {
+      height: 100%;
+      display: flex;
+      flex: 1 1 0;
+      flex-direction: column;
+      min-height: 1px;
+      //overflow-y: auto;
+      // sidemodal header bg
+      .u_header-bg {
+        position: relative;
+        height: 60px;
+
+        .u_bg-image {
+          img {
+            width: 100%;
+          }
+        }
+
+        .u_back-arrow {
+          position: absolute;
+          top: 15px;
+          left: 15px;
+          width: 30px;
+          height: 30px;
+          border-radius: 100px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          @include backgroundOpacity($u_white, 0.15);
+          z-index: 1;
+          color: $u_white;
+        }
+
+        .u_close-popup {
+          left: unset;
+          right: 15px;
+        }
+      }
+
+      // sidebar user, channel info
+      .u_header-info {
+        position: relative;
+        margin-top: -40px;
+        border-bottom: 1px solid $u_lightborder;
+        padding-bottom: 20px;
+        // image section
+        .u_user-image {
+          text-align: center;
+
+          .u_avatar {
+            justify-content: center;
+
+            &-image, &-content {
+              border: 4px solid $u_white;
+              box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            }
+          }
+
+          &-inner {
+            display: inline-block;
+            position: relative;
+
+
+            .u_upload-file {
+              position: absolute;
+              top: 0;
+              left: 0;
+              width: 100%;
+              height: 100%;
+              @include backgroundOpacity($u_black, 0.20);
+              border-radius: 100px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              opacity: 0;
+              cursor: pointer;
+              color: $u_white;
+            }
+
+            .u_loading {
+              top: 20px;
+              left: 20px;
+            }
+
+            &:hover {
+              .u_upload-file {
+                opacity: 1;
+              }
+            }
+          }
+
+          .u_channel-icon, .u_pms-icon {
+            width: 30px;
+            height: 30px;
+          }
+        }
+
+        // designation section
+        .u_user-designation {
+          margin-top: 10px;
+          padding: 0 20px;
+          // channel and user name section
+          .u_name-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 30px;
+
+            .u_name-title {
+              font-weight: bold;
+              font-size: 1.8rem;
+              line-height: 2rem;
+              color: $u_title;
+              margin-right: 10px;
+            }
+          }
+
+          // channel icons section
+          .u_channel-icons {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 10px;
+
+            li {
+              margin: 0 5px;
+            }
+          }
+        }
+      }
+
+      // user info like, contact number, location emain
+      .u_header-details {
+        border-bottom: 1px solid $u_lightborder;
+
+        .u_user-info {
+          li {
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+
+            p {
+              @include defaultFontStyle(bold, 14, 18, $u_icon-bg);
+              padding-left: 10px;
+              word-break: break-all;
+            }
+          }
+
+          .u_name-section {
+            display: flex;
+            align-items: center;
+            //justify-content: center;
+            flex: 1 1 0;
+
+            .u_name-title {
+              margin-right: 10px;
+            }
+          }
+        }
+
+        .u_pms-info {
+          display: flex;
+          align-items: center;
+          padding: 15px;
+          border-bottom: 1px solid $u_lightborder;
+
+          .u_lock-icon {
+            width: 40px;
+            height: 40px;
+            border: 1px solid $u_pastelred;
+            border-radius: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+          }
+
+          p {
+            flex: 1 1;
+            padding-left: 15px;
+
+            strong {
+              color: $u_title;
+            }
+
+            a {
+              text-decoration: underline;
+              font-size: 1.4rem;
+              line-height: 1.8rem;
+              color: $u_blue;
+            }
+          }
+        }
+      }
+
+      .u_user-name-input {
+        position: relative;
+
+        .u_input-field {
+          @include defaultFontStyle(500, 14, 16, $u_title);
+          padding: 5px 15px;
+          border: 0;
+          width: 100%;
+          border-bottom: 1px solid $u_lightborder;
+        }
+
+        .u_channel-description {
+          @include defaultFontStyle(500, 12, 14, $u_title);
+          padding: 5px 15px;
+          resize: none;
+          width: 100%;
+          border-color: $u_lightborder;
+        }
+
+        .u_total-length {
+          position: absolute;
+          right: 5px;
+          bottom: 5px;
+          font-size: 1rem;
+          background: $u_white;
+        }
+      }
+
+      .u_dnd-info {
+        position: relative;
+
+        .u_dnd-timepicker {
+          position: absolute;
+          bottom: 52px;
+          left: 40px;
+          z-index: 1;
+        }
+      }
+
+      .u_org-info {
+        height: 100%;
+        display: flex;
+        flex: 1 1 auto;
+        flex-direction: column;
+        min-height: 1px;
+
+        .u_organization-list {
+          height: 100%;
+        }
+
+        .u_userchat-view {
+          height: unset;
+        }
+      }
+
+      // dnd menus
+      .u_dnd-options {
+        &-inner {
+          p {
+            span {
+              color: $u_title;
+              margin-bottom: 2px;
+              font-size: 1.4rem;
+              line-height: 1.6rem;
+              font-weight: 500;
+            }
+
+            em {
+              font-size: 1.2rem;
+              line-height: 1.4rem;
+              color: $u_font;
+            }
+          }
+        }
+      }
+
+      // channel user details
+      .u_channel-details {
+        height: 100%;
+        display: flex;
+        flex: 1 1 0;
+        flex-direction: column;
+        min-height: 1px;
+
+        .u_contacts-section {
+          height: 100%;
+        }
+
+        .u_userchat-view {
+          height: unset;
+
+          .u_user-detail-section {
+            .u_user-name {
+              flex: 1;
+            }
+          }
+
+          .u_auto-hide {
+            opacity: 0;
+          }
+
+          &:hover, .u_active {
+            .u_auto-hide {
+              opacity: 1 !important;
+            }
+          }
+        }
+
+        .u_leave-group {
+          padding: 10px 0;
+          border-top: 1px solid $u_lightborder;
+          text-align: center;
+
+          p {
+            font-weight: 600;
+            color: $u_pastelred;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+          }
+        }
+      }
+    }
+
+    .u_userinfo-footer {
+      border-top: 1px solid $u_lightborder;
+      display: flex;
+      align-items: center;
+      position: relative;
+      z-index: 0;
+
+      p {
+        font-weight: 600;
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 15px 0;
+        cursor: pointer;
+      }
+
+      .u_support-text {
+        color: $u_green;
+        border-right: 1px solid $u_lightborder;
+      }
+
+      .u_logout-text {
+        color: $u_pastelred;
+      }
+    }
+  }
+}
+
+// organization info
+.u_org-title {
+  background: $u_input_bg;
+  border-bottom: 1px solid $u_lightborder;
+  padding: 8px 15px;
+  display: flex;
+  align-items: center;
+
+  p {
+    font-weight: 700;
+    line-height: 2rem;
+    color: $u_title;
+    flex: 1;
+  }
+
+  .u_border-icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .u_dnd-title {
+    color: $u_pastelred;
+    font-weight: 500;
+  }
+
+}
+
+// for admin tag
+.u_admin-btn {
+  background: $u_green;
+  border-radius: 3px;
+  padding: 7px 10px;
+
+  p {
+    font-weight: bold;
+    font-size: 1rem;
+    line-height: 1.2rem;
+    text-transform: uppercase;
+    color: $u_white;
+  }
+}

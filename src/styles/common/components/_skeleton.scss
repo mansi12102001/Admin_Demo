@@ -1,0 +1,66 @@
+// Skeleton css
+.u_skeleton {
+  overflow: hidden;
+  // margin: 0 auto;
+  &-round {
+    border-radius: 50%;
+  }
+
+  &-input {
+    border-radius: 5px;
+    border: 1px solid $u_darkborder;
+    width: 100%;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    padding-left: 20px;
+
+    .u_loading {
+      height: 24px;
+      width: 70%;
+      border-radius: 5px;
+    }
+  }
+
+  &-table {
+    .u_loading {
+      border-radius: 5px;
+    }
+  }
+
+  &-list {
+    padding: 8px 16px;
+
+    .u_loading {
+      border-radius: 5px;
+    }
+  }
+}
+
+/* loading Class */
+.u_loading {
+  position: relative;
+  background-color: $u_lightborder;
+  height: 100%;
+}
+
+/* moving element */
+.u_loading::after {
+  display: block;
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  transform: translateX(-100%);
+  background: -webkit-gradient(linear, left top, right top, from(transparent), color-stop(rgba(255, 255, 255, 0.2)), to(transparent));
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+  animation: u_loading 1s infinite;
+}
+
+@keyframes u_loading {
+  100% {
+    transform: translateX(100%);
+  }
+}
+

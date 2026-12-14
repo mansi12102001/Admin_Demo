@@ -1,0 +1,208 @@
+// Employee organization-list View
+.u_layout {
+  &-list {
+    overflow: hidden;
+    background-color: $u_white;
+    height: 100%;
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 1px;
+  }
+
+  &-storage {
+    overflow: hidden;
+    background-color: $u_white;
+    height: 100%;
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 1px;
+  }
+
+  &-scrollview {
+    overflow-y: auto;
+    flex: 1 1 0;
+  }
+  &-paln-scrollview {
+    overflow-y: auto;
+  }
+  &-bg-light {
+    background-color: #f5f6fa;
+  }
+}
+
+// Employee Profile Edit and Preview
+.u_content {
+  &-wpr {
+    overflow-y: auto;
+    position: relative;
+
+    .u_preloader {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+  }
+
+  // Column
+  .u_col-4 {
+    @include mediaQuery($desktop) {
+      flex: 0 0 50%;
+      max-width: 50%;
+    }
+    @include mediaQuery($large) {
+      flex: 0 0 100%;
+      max-width: 100%;
+    }
+  }
+
+  .u_col-3 {
+    @include customMaxMedia(1620) {
+      flex: 0 0 33.33%;
+      max-width: 33.33%;
+    }
+    @include mediaQuery($desktop) {
+      flex: 0 0 50%;
+      max-width: 50%;
+    }
+    @include mediaQuery($large) {
+      flex: 0 0 100%;
+      max-width: 100%;
+    }
+  }
+
+
+  .u_content-form {
+    // Column
+    .u_col-2 {
+      @include mediaQuery($desktop) {
+        flex: 0 0 25%;
+        max-width: 25%;
+      }
+      @include mediaQuery($large) {
+        flex: 0 0 16.66667%;
+        max-width: 16.66667%;
+      }
+    }
+  }
+
+  // Header
+  &-header {
+    position: sticky;
+    top: 0;
+    background: $u_white;
+    z-index: 2;
+    border-radius: 5px 5px 0 0;
+    height: 60px;
+    border-bottom: 1px solid $u_lightborder;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    @include mediaQuery($desktop) {
+      height: 55px;
+      padding: 10px 15px;
+    }
+
+    .u_btn {
+      min-width: 110px;
+    }
+
+    .u_btn__largeBtn {
+      min-width: 150px;
+    }
+
+    h5 {
+      @include mediaQuery($desktop) {
+        @include mediaFontStyle(16, 20);
+      }
+
+      span {
+        color: $u_font;
+      }
+    }
+  }
+
+  // Sub Header
+  &-subheader {
+    background: $u_bg;
+    border-bottom: 1px solid $u_lightborder;
+    border-top: 1px solid $u_lightborder;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    @include mediaQuery($desktop) {
+      height: 55px;
+      padding: 10px 15px;
+    }
+
+    h5 {
+      @include mediaFontStyle(16, 20);
+      @include mediaQuery($desktop) {
+        @include mediaFontStyle(14, 18);
+      }
+    }
+  }
+
+  h6 {
+    @include mediaQuery($desktop) {
+      @include mediaFontStyle(14, 16);
+    }
+  }
+}
+
+// Employee organization-list Header View
+.u_employee-list-section {
+  table {
+    tr {
+      &.u_un-active {
+        td {
+          background-color: #ffe9e7;
+        }
+      }
+    }
+
+    thead {
+      th {
+        .u_filters-icon {
+          background-color: $u_white;
+
+          &:hover,
+          &-active {
+            @include backgroundOpacity($u_blue, 0.15);
+          }
+        }
+
+        &:last-child {
+          padding-right: 14px;
+        }
+      }
+    }
+  }
+}
+
+// Badge Label
+.u_badge {
+  &-label {
+    @include defaultFontStyle(500, 11, 14, $u_white);
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 2px;
+    margin-left: 10px;
+
+    &__red {
+      background-color: $u_pastelred;
+    }
+
+    &__orange {
+      background-color: $u_orange;
+    }
+
+    &__green {
+      background-color: $u_green;
+    }
+  }
+}

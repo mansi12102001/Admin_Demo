@@ -1,0 +1,72 @@
+.u_tabs-btn {
+  border: none;
+  outline: none;
+  background: transparent;
+  @include defaultFontStyle(500, 12, 14, $u_font);
+  padding: 15px 15px 8px 15px;
+  cursor: pointer;
+  margin-right: 5px;
+  border-bottom: 3px solid transparent;
+
+  &:hover, &.u_active {
+    color: $u_blue;
+    border-color: $u_blue;
+    background: linear-gradient(0deg, rgba(0, 122, 255, 0.1) 0%, rgba(0, 122, 255, 0) 100%);
+
+    .u_fill {
+      fill: $u_blue;
+    }
+
+    .u_stroke {
+      stroke: $u_blue;
+    }
+  }
+}
+
+// payout attachment
+.u_payout-attachment {
+  display: flex;
+  align-items: center;
+
+  &-image {
+    margin: 0 2px;
+
+    img {
+      width: 50px;
+      height: 30px;
+      object-fit: cover;
+    }
+  }
+}
+
+// status approve/ reject select box
+.u_input-select-inner {
+  &.u_approved {
+    .u_select__control {
+      border-color: $u_green;
+      @include backgroundOpacity($u_green, 0.15);
+
+    }
+  }
+
+  &.u_rejected {
+    .u_select__control {
+      border-color: $u_pastelred;
+      @include backgroundOpacity($u_pastelred, 0.15);
+    }
+  }
+
+  &.u_paid {
+    .u_select__control {
+      border-color: $u_gray;
+      @include backgroundOpacity($u_gray, 0.15);
+    }
+  }
+
+  &.u_pending {
+    .u_select__control {
+      border-color: $u_orange;
+      @include backgroundOpacity($u_orange, 0.15);
+    }
+  }
+}

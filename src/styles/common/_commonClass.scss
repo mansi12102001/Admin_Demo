@@ -1,0 +1,41 @@
+// Pop Up Animation
+@-webkit-keyframes u_backInDown {
+  0% {
+    -webkit-transform: translateY(-1200px) scale(.7);
+    transform: translateY(-1200px) scale(.7);
+    opacity: .7
+  }
+  80% {
+    -webkit-transform: translateY(0) scale(.7);
+    transform: translateY(0) scale(.7);
+    opacity: .7
+  }
+  to {
+    -webkit-transform: scale(1);
+    transform: scale(1);
+    opacity: 1
+  }
+}
+
+@keyframes u_backInDown {
+  0% {
+    -webkit-transform: translateY(-1200px) scale(.7);
+    transform: translateY(-1200px) scale(.7);
+    opacity: .7
+  }
+  80% {
+    -webkit-transform: translateY(0) scale(.7);
+    transform: translateY(0) scale(.7);
+    opacity: .7
+  }
+  to {
+    -webkit-transform: scale(1);
+    transform: scale(1);
+    opacity: 1
+  }
+}
+
+.u_backInDown {
+  -webkit-animation-name: u_backInDown;
+  animation-name: u_backInDown
+}

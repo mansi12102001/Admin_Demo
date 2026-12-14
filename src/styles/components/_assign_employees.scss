@@ -1,0 +1,461 @@
+// Assign Employees
+
+// Old Assign employee design (need to remove when Uassign is implemented)
+.u_assign_employees {
+
+  &-filter {
+    border-bottom: 1px solid $u_lightborder;
+  }
+
+  &-wpr {
+    @include mediaQuery($ipad) {
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+  }
+
+  &-listing {
+    width: 100%;
+    padding-bottom: 0;
+    @include mediaQuery($ipad) {
+      width: 300px;
+      flex-shrink: 0;
+    }
+
+    h6 {
+      font-weight: 600;
+      @include mediaQuery($desktop) {
+        @include mediaFontStyle(14, 16);
+      }
+    }
+
+    .u_assign_employees-list {
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+
+    .u_assign_employees-search {
+      position: relative;
+      margin-bottom: 20px;
+
+      input {
+        width: 100%;
+        border: 1px solid $u_darkborder;
+        border-radius: 3px;
+        padding: 12px 30px 12px 30px;
+        background: url('/images/search-icon.svg') no-repeat center left 8px;
+        background-color: $u_white;
+        @include defaultFontStyle(500, 14, 16, $u_title);
+        @include mediaQuery($desktop) {
+          @include mediaFontStyle(12, 14);
+        }
+      }
+
+      // delete icon at filter
+      .u_delete-icon {
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 1;
+        line-height: 0;
+      }
+
+    }
+  }
+
+  &-transfer {
+    background-color: #FCFCFC;
+    padding: 10px;
+
+    .u_transfer-btn {
+      @include square(40px);
+      background-color: $u_bg;
+      border: 1px solid #E2E4EC;
+      box-sizing: border-box;
+      border-radius: 5px;
+      align-items: center;
+      justify-content: center;
+
+      &-previous {
+        svg {
+          transform: rotate(180deg);
+        }
+      }
+    }
+  }
+
+  &-btn {
+    .u_btn {
+      display: flex;
+      align-items: center;
+      font-weight: 600;
+    }
+  }
+}
+
+.u_assign_employees-all {
+  &-dropdown {
+    position: relative;
+
+    .u_assign_employees-dropdown {
+      &-list {
+        height: 0;
+        overflow: hidden;
+        padding-left: 30px;
+      }
+
+      &-arrow {
+        position: absolute;
+        right: 5px;
+        transform: rotate(90deg);
+      }
+    }
+  }
+
+  &.active {
+    .u_assign_employees-dropdown {
+      &-list {
+        height: auto;
+      }
+    }
+
+    .u_assign_employees-dropdown-arrow {
+      transform: rotate(-90deg);
+    }
+  }
+
+}
+
+// Employee name
+.u_assign_employee {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+
+  p {
+    @include mediaFontStyle(14, 16);
+    color: $u_title;
+    font-weight: 400;
+
+    span {
+      @include mediaFontStyle(12, 14);
+      color: $u_font;
+    }
+  }
+
+  &-shift-name {
+    @include mediaFontStyle(12, 14);
+    margin-left: 10px;
+    color: $u_font;
+  }
+}
+
+.u_assign_employees {
+  .u_side-modal-header {
+    padding: 10px 15px;
+    @include mediaQuery($screen-768) {
+      align-items: flex-start;
+    }
+
+    .u_task-header-left {
+      width: 100%;
+    }
+  }
+
+  &.u_sidebar-modal.u_side-modal {
+    .u_side-modal-layout {
+      top: 0;
+      max-height: 100%;
+      @include mediaQuery($screen-768) {
+        width: 100%;
+      }
+    }
+  }
+}
+
+
+// New UAssign Employee popup design
+
+.u_assign {
+  // Header
+  &-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    @include mediaQuery($large) {
+      flex-wrap: wrap;
+    }
+
+    &__title {
+      flex-shrink: 0;
+      padding-right: 10px;
+      max-width: 250px;
+      @include mediaQuery($large) {
+        width: 100%;
+        max-width: 100%;
+        display: flex;
+        align-items: center;
+        margin-bottom: 10px;
+      }
+
+      h4 {
+        font-weight: 800;
+        @include mediaFontStyle(16, 18);
+
+        &:after {
+          @include mediaQuery($large) {
+            content: ':';
+          }
+        }
+      }
+
+      p {
+        @include mediaFontStyle(14, 16);
+        @include mediaQuery($large) {
+          margin-top: 0;
+          margin-left: 10px;
+        }
+      }
+    }
+
+    &__filters {
+      display: flex;
+      align-items: center;
+      @include mediaQuery($screen-768) {
+        flex-wrap: wrap;
+      }
+
+      .u_filters {
+        @include mediaQuery($screen-768) {
+          margin: 0 10px 10px 0;
+          max-width: calc(50% - 10px);
+        }
+      }
+
+      .u_filters-search {
+        margin-left: 0;
+
+        input {
+          padding: 10px 30px;
+          width: 200px !important;
+          @include mediaQuery($screen-768) {
+            width: 150px !important;
+          }
+        }
+      }
+
+      .u_select__control {
+        padding: 3px 0;
+        min-height: 36px;
+      }
+    }
+  }
+
+  &-emp-body {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  // List
+  &-list {
+    max-width: 50%;
+    flex: 0 0 50%;
+
+    @include mediaQuery($screen-768) {
+      max-width: 100%;
+      flex: 0 0 100%;
+      transition: 0.2s cubic-bezier(0.65, 0.13, 0.41, 1.02);
+    }
+
+    &-left {
+      border-right: 1px solid $u_lightborder;
+      background: $u_white;
+      @include mediaQuery($screen-768) {
+        transform: translateX(-100%);
+        &.active {
+          transform: translateX(0%);
+        }
+      }
+
+      .u_assign-list__header-btn {
+        color: $u_green;
+      }
+    }
+
+    &-right {
+      @include mediaQuery($screen-768) {
+        transform: translateX(100%);
+        &.active {
+          transform: translateX(-100%);
+        }
+      }
+    }
+
+    &__header {
+      padding: 10px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid $u_lightborder;
+      position: sticky;
+      top: 0;
+      background: $u_white;
+
+      &.u_event-none {
+        opacity: 0.7;
+      }
+
+      h6 {
+        font-weight: 600;
+      }
+
+      span {
+        max-width: 270px;
+      }
+
+      p {
+        display: block;
+        margin-left: 5px;
+        color: $u_font;
+        @include mediaFontStyle(14, 16);
+      }
+
+      &-btn {
+        @include defaultFontStyle(700, 12, 14, $u_pastelred);
+        flex-shrink: 0;
+        margin-left: 20px;
+        cursor: pointer;
+      }
+
+      i {
+        display: flex;
+        cursor: pointer;
+      }
+
+      &-group {
+        padding: 12px 15px;
+      }
+
+    }
+
+    &__employees {
+      &.active {
+        padding-bottom: 15px;
+
+        &:empty {
+          padding: 0;
+        }
+      }
+    }
+  }
+
+  // Employee
+  &-employee {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid $u_lightborder;
+    padding: 10px 15px;
+    width: 100%;
+
+    &-inactive {
+      background-color: #ffe9e7 !important;
+    }
+
+    .u_ae {
+      &__name {
+        display: flex;
+        align-items: center;
+        width: 100%;
+
+        .u_avatar {
+          flex-shrink: 0;
+        }
+      }
+
+      &__info {
+        padding: 0 10px;
+        width: 100%;
+
+        &-name {
+          display: flex;
+          align-items: center;
+          width: 100%;
+        }
+
+        p {
+          @include mediaFontStyle(14, 16);
+          color: $u_title;
+          max-width: 100%;
+        }
+
+        &-shift {
+          @include defaultFontStyle(500, 12, 14, $u_font);
+          margin-left: 5px;
+        }
+
+        &-job {
+          @include defaultFontStyle(500, 12, 14, $u_title);
+          margin-top: 3px;
+          display: block;
+        }
+      }
+
+      &__emp {
+        &-action {
+          background: none;
+          border: none;
+          width: 18px;
+          height: 18px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          border-radius: 2px;
+          padding: 0;
+          cursor: pointer;
+        }
+
+        &-add {
+          background: $u_green;
+        }
+      }
+    }
+  }
+
+  // Tab
+  &-tab {
+    display: none;
+    @include mediaQuery($screen-768) {
+      display: block;
+    }
+
+    li {
+      width: 50%;
+      text-align: center;
+      cursor: pointer;
+    }
+  }
+}
+
+// dashboard title
+.u_dashboard-title {
+  @include defaultFontStyle(700, 16, 18, $u_title);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  @include mediaQuery($screen-576) {
+    @include mediaFontStyle(14, 16);
+  }
+
+  &:before {
+    content: '';
+    width: 4px;
+    height: 20px;
+    background: $u_blue;
+    border-radius: 0 10px 10px 0;
+    left: -15px;
+    position: absolute;
+  }
+}

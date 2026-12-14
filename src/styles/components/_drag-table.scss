@@ -1,0 +1,144 @@
+.u_draggable-table {
+  width: 100%;
+  height: 50px;
+  border-bottom: 1px solid $u_gray;
+  background: $u_thead_bg;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+
+  h2 {
+    @include defaultFontStyle(600, 16, 18, $u_title);
+    padding: 12px 20px;
+    position: sticky;
+    left: 0;
+    top: 0;
+    background: $u_thead_bg;
+    width: 30%;
+    @include mediaQuery($desktop) {
+      @include mediaFontStyle(14, 16);
+    }
+
+    &:last-child {
+      text-align: right;
+    }
+  }
+}
+
+.u_draggable {
+  background: $u_white !important;
+  //&:hover{
+  //  p,.u_threedot{
+  //    background-color: $u_tr;
+  //  }
+  //  .u_threedot{
+  //    svg{
+  //      circle{
+  //        fill: $u_blue;
+  //      }
+  //    }
+  //  }
+  //}
+  p {
+    width: 30%;
+    padding: 15px 20px;
+    @include defaultFontStyle(500, 14, 16, $u_font);
+    @include mediaQuery($desktop) {
+      @include mediaFontStyle(12, 14);
+    }
+
+    &:last-child {
+      text-align: right;
+      padding: 7px 20px;
+    }
+  }
+
+  &-body {
+    position: relative;
+
+    &:hover {
+      .u_more-menu-btn {
+        display: flex;
+      }
+
+      .u_more-menu {
+        display: none;
+      }
+    }
+
+    p {
+      &:last-child {
+        display: flex;
+        justify-content: end;
+      }
+    }
+
+    &-btn {
+      .u_more-menu {
+        display: flex;
+      }
+
+      .u_more-menu-btn {
+        display: none;
+        align-items: center;
+      }
+    }
+  }
+}
+
+.u_droppable {
+  width: 100% !important;
+}
+
+//ADD NEW RELEASE NOTE
+.u_release-img {
+  display: flex;
+
+  &-inner {
+    padding-right: 15px;
+
+    .u_img {
+      position: relative;
+
+      &:before {
+        content: "";
+        width: 100%;
+        position: absolute;
+        height: 100%;
+        background: $u_black;
+        opacity: 0;
+        border-radius: 5px;
+        transition: all 0.5s;
+        z-index: 1;
+      }
+
+      &:hover {
+        &:before {
+          opacity: 0.5;
+        }
+
+        .u_img-option {
+          opacity: 1;
+        }
+      }
+
+      &-inner {
+        border-radius: 5px;
+        object-fit: contain;
+        display: block;
+      }
+
+      &-option {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        opacity: 0;
+        transition: all 0.5s;
+        width: 100%;
+        justify-content: center;
+        z-index: 2;
+      }
+    }
+  }
+}

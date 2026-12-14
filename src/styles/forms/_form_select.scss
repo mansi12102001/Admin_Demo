@@ -1,0 +1,288 @@
+// Form Select
+body {
+  .u_select {
+    &__control {
+      background-color: $u_white;
+      border: 1px solid $u_darkborder;
+      border-radius: 3px;
+      box-shadow: none;
+      min-height: unset;
+      padding: 6px 0;
+      height: 100%;
+      min-height: 40px;
+
+      .u_select__placeholder,
+      .u_select__single-value,
+      .u_select__input {
+        @include defaultFontStyle(500, 12, 14, $u_font);
+        display: block !important;
+
+        &--is-disabled {
+          color: $u_font !important;
+
+          p {
+            color: $u_font !important;
+          }
+        }
+      }
+
+      .u_select__input {
+        input {
+          width: 100% !important;
+          border-radius: 0;
+        }
+
+        div {
+          font-size: 1.2rem !important;
+          line-height: 1.4rem !important;
+        }
+      }
+
+      // Hover
+      &:hover {
+        border-color: $u_title;
+      }
+
+      // Focus, Focus-within border
+      &:focus,
+      &:focus-within {
+        border-color: $u_blue;
+      }
+
+      // for image select
+      .u_select__value-container {
+        padding: 2px 15px;
+        display: block;
+
+        .u_select__single-value,
+        .u_select__multi-value {
+          p {
+            @include defaultFontStyle(500, 12, 14, $u_title);
+            //margin-left: 8px;
+          }
+        }
+      }
+
+      // All Ready Disable value
+      &--is-disabled {
+        .u_select__indicators {
+          .u_select__dropdown-indicator,
+          .u_select__clear-indicator {
+            display: none;
+          }
+        }
+      }
+    }
+
+    &__indicators {
+      display: flex;
+      margin-right: 5px;
+
+      .u_select__dropdown-indicator,
+      .u_select__clear-indicator {
+        background: url("/images/down-arrow.svg") no-repeat center center;
+        width: 14px;
+        height: 8px;
+        margin: auto 12px auto 5px;
+        padding: 0;
+        background-size: 85%;
+
+        svg {
+          display: none;
+        }
+      }
+
+      .u_select__clear-indicator {
+        background: url("/images/close-icon.svg") no-repeat center center;
+        width: 10px;
+        height: 10px;
+        cursor: pointer;
+        margin: 0 5px;
+      }
+
+      .u_select__indicator-separator {
+        display: none;
+      }
+    }
+
+    &__menu {
+      z-index: 101;
+      margin-top: 5px;
+
+      &-portal {
+        z-index: 2;
+      }
+
+      .u_select__menu-list {
+        padding: 0;
+
+        .u_select__option,
+        .u_select__menu-notice {
+          @include defaultFontStyle(500, 12, 14, $u_title);
+          text-overflow: ellipsis;
+          overflow: hidden;
+          white-space: nowrap;
+
+          &:hover,
+          &--is-focused {
+            background-color: $u_blue !important;
+            color: $u_white !important;
+
+            // Mobile No. Picker
+            .u_country-list-code {
+              color: $u_white !important;
+            }
+
+            &:after {
+              border-color: $u_white !important;
+            }
+
+            p {
+              color: $u_white !important;
+            }
+          }
+
+          &--is-selected {
+            background-color: $u_white;
+          }
+
+          &--is-disabled {
+            opacity: 0.4;
+          }
+
+          &--is-selected,
+          &--is-disabled {
+            position: relative;
+
+            &:after {
+              content: "";
+              display: block;
+              position: absolute;
+              top: 45%;
+              right: 20px;
+              width: 6px;
+              height: 12px;
+              border: solid $u_blue;
+              border-width: 0 2px 2px 0;
+              transform: translateY(-50%) rotate(45deg);
+            }
+          }
+        }
+      }
+    }
+  }
+
+  // Form Multi Select Option
+  .u_multi-select {
+    .u_select__control {
+      .u_select__value-container {
+        padding: 2px 18px;
+        display: flex;
+
+        .u_select__multi-value {
+          &__label {
+            font-size: 1.2rem;
+            font-weight: 500;
+          }
+
+          &__remove {
+            cursor: pointer;
+
+            &:hover {
+              background-color: $u_blue;
+              color: $u_white;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  // Form single Select User Option
+  .u_single-select-user {
+    .u_select__menu {
+      &-list {
+        .u_select__option {
+          p {
+            font-size: 1.2rem;
+            line-height: 1.4rem;
+            color: $u_title;
+            margin-left: 8px;
+            text-transform: capitalize;
+          }
+
+          &:hover {
+            p {
+              color: $u_white;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  // Form Multi Select User Option
+  .u_multi-select-user {
+    .u_select__control {
+      min-height: 50px;
+      padding: 7px 0px 3px;
+      @include mediaQuery($desktop) {
+        min-height: 44px;
+      }
+
+      .u_select__value-container {
+        display: flex;
+
+        .u_select__multi-value {
+          padding: 2px 4px;
+          margin-right: 5px;
+          align-items: center;
+          border: 1px solid $u_darkborder;
+          background-color: transparent;
+          border-radius: 100px;
+
+          &__label {
+            padding: 0;
+          }
+
+          &__remove {
+            cursor: pointer;
+            border-radius: 50%;
+            color: $u_pastelred;
+            padding: 2px;
+            margin-left: 5px;
+            @include square(16px);
+            background-color: rgba(255, 105, 97, 0.15);
+          }
+        }
+      }
+    }
+
+    .u_select__menu {
+      &-list {
+        .u_select__option {
+          p {
+            font-size: 1.2rem;
+            line-height: 1.4rem;
+            color: $u_title;
+            margin-left: 8px;
+            text-transform: capitalize;
+          }
+
+          &:hover {
+            p {
+              color: $u_white;
+            }
+          }
+        }
+      }
+    }
+
+    .u_select__dropdown-indicator {
+      background-image: url("/images/multi-select-arrow.svg");
+      width: 18px;
+      height: 19px;
+      margin-right: 10px;
+    }
+  }
+}

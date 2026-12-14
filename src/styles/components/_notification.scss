@@ -1,0 +1,46 @@
+.u_notification {
+  height: 100%;
+  background-color: $u_white;
+  display: flex;
+  flex-direction: column;
+  &-inner{
+    ul{
+      li{
+        border-bottom: 1px solid $u_lightborder;
+        display: flex;
+        padding: 10px 15px;
+
+        .u_notification-title{
+          width: 100%;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          &.u_notification-block{
+            display: block;
+          }
+        }
+      }
+    }
+    .u_errorpage{
+      &-image{
+        h2{
+          @include defaultFontStyle(700, 20, 18, $u_title);
+        }
+      }
+    }
+  }
+}
+.u_notification-badge{
+  position: absolute;
+  top: -12px;
+  right: 4px;
+  border: 2px solid $u_white;
+  border-radius: 50%;
+  .u_badge{
+    width: 18px;
+    height: 18px;
+    .u_badge-inner{
+      @include defaultFontStyle(600, 10, 14, $u_white);
+    }
+  }
+}

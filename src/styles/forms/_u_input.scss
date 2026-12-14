@@ -1,0 +1,682 @@
+// U_input Css
+
+.u_input {
+  position: relative;
+
+  label {
+    @include defaultFontStyle(500, 14, 16, $u_font);
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translate(13px, -50%);
+    pointer-events: none;
+    @include transition(0.2s linear);
+    background-color: $u_white;
+    padding: 2px 6px;
+    pointer-events: none;
+    @include mediaQuery($desktop) {
+      @include mediaFontStyle(12, 14);
+    }
+
+    span {
+      color: $u_pastelred;
+    }
+  }
+
+  .u_required {
+    position: absolute;
+    top: 50%;
+    right: 15px;
+    transform: translate(0px, -50%);
+    background: #ff6961;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  input {
+    @include defaultFontStyle(500, 14, 16, $u_font);
+    display: block;
+    padding: 16px 18px;
+    border: 1px solid $u_darkborder;
+    border-radius: 5px;
+    width: 100%;
+    outline: none;
+    -moz-appearance: none;
+    -webkit-appearance: none;
+    appearance: none;
+    @include mediaQuery($desktop) {
+      @include mediaFontStyle(12, 14);
+      padding: 14px 18px;
+    }
+
+    /* Chrome, Safari, Edge, Opera - Hide number arrows */
+    &::-webkit-outer-spin-button,
+    &::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    /* Firefox - Hide number arrows */
+    &[type="number"] {
+      -moz-appearance: textfield;
+    }
+
+    // Input Hover
+    &:hover {
+      border-color: $u_title;
+    }
+
+    // Input Disabled
+    &:disabled {
+      background: $u_white;
+      color: $u_font !important;
+      border-color: $u_darkborder;
+    }
+
+    &:focus,
+    &:focus-within {
+      border-color: $u_blue;
+
+      ~ label {
+        font-size: 12px;
+        line-height: 14px;
+        color: $u_blue;
+        top: -8px;
+        transform: translate(13px, 0%);
+      }
+    }
+
+    &:-webkit-autofill,
+    &:not(:placeholder-shown) {
+      color: $u_title;
+
+      ~ label {
+        font-size: 12px;
+        line-height: 14px;
+        top: -8px;
+        transform: translate(13px, 0%);
+      }
+    }
+
+    // Small Height Input
+    &.u_input-small {
+      padding: 11px 18px;
+      @include mediaQuery($desktop) {
+        padding: 10px 18px;
+      }
+    }
+  }
+
+  // Error
+  &-error {
+    input {
+      border-color: $u_pastelred !important;
+      padding-right: 45px;
+
+      &:focus,
+      &:focus-within,
+      &:not(:placeholder-shown) {
+        border-color: $u_pastelred;
+
+        ~ label {
+          font-size: 12px;
+          line-height: 14px;
+          top: -8px;
+          color: $u_pastelred;
+          transform: translate(13px, 0%);
+        }
+      }
+    }
+  }
+
+  // Focused-Label
+  &-focused {
+    label {
+      font-size: 12px;
+      line-height: 14px;
+      top: -8px;
+      transform: translate(13px, 0%);
+    }
+  }
+
+  // Label with Select Box
+  &-select {
+    &-inner {
+      .u_select {
+        &__control {
+          padding: 10px 0;
+          background-color: $u_white;
+          border-radius: 5px;
+          @include mediaQuery($desktop) {
+            padding: 8px 0;
+          }
+
+          .u_select__placeholder,
+          .u_select__single-value,
+          .u_select__input {
+            @include defaultFontStyle(500, 14, 16, $u_title);
+            @include mediaQuery($desktop) {
+              @include mediaFontStyle(12, 14);
+            }
+          }
+
+          // for image select
+          .u_select__value-container {
+            padding: 2px 18px;
+            @include mediaQuery($desktop) {
+              padding: 2px 15px;
+            }
+          }
+        }
+      }
+
+      // Small Select-Box
+      &.u_input-small {
+        .u_select {
+          &__control {
+            padding: 5px 0;
+          }
+        }
+      }
+
+      &:focus,
+      &:focus-within {
+        .u_select {
+          &__control {
+            border: 1px solid $u_blue;
+          }
+        }
+
+        ~ label {
+          @include defaultFontStyle(500, 12, 14, $u_blue);
+          top: -8px;
+          transform: translate(13px, 0%);
+        }
+      }
+
+      // Color Picker
+      &.u_select-color, &.u_select-icon {
+        .u_select {
+          &__control {
+            padding: 13px 0;
+            @include mediaQuery($desktop) {
+              padding: 11px 0;
+            }
+
+            input {
+              padding: 0;
+            }
+          }
+
+          &__menu {
+            .u_select__menu-list {
+              display: flex;
+              flex-wrap: wrap;
+              padding: 10px;
+
+              .u_select__option {
+                &--is-selected {
+                  &:after {
+                    display: none;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+
+      &.u_select-color {
+        .u_color-picker {
+          width: 18px;
+          height: 18px;
+          border-radius: 100px;
+          cursor: pointer;
+          position: relative;
+          display: block;
+        }
+
+        .u_select {
+          &__menu {
+            .u_select__menu-list {
+              .u_select__option {
+                width: 18px;
+                margin: 6px;
+                padding: 0;
+
+                &--is-focused,
+                &--is-selected {
+                  background-color: transparent !important;
+
+                  .u_color-picker {
+                    &:after {
+                      content: "";
+                      display: block;
+                      position: absolute;
+                      top: 0;
+                      bottom: 0;
+                      left: 0;
+                      right: 0;
+                      border-radius: 100px;
+                      border: 2px solid $u_white;
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+
+      // Icon Picker
+      &.u_select-icon {
+        .u_select {
+          &__menu {
+            .u_select__menu-list {
+              .u_select__option {
+                width: 34px;
+                margin: 4px;
+                padding: 0;
+
+                .u_icon-picker {
+                  @include square(34px);
+                  border-radius: 100px;
+                  cursor: pointer;
+                  position: relative;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  border: 1px solid $u_darkborder;
+                }
+
+                &--is-focused,
+                &--is-selected {
+                  background-color: transparent !important;
+
+                  .u_icon-picker {
+                    border: 1px solid $u_blue;
+                    background: rgba($u_blue, 0.2);
+
+                    svg {
+                      .u_fill {
+                        fill: $u_blue;
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
+    // Select-Value
+    &-value {
+      label {
+        font-size: 12px;
+        line-height: 14px;
+        top: -8px;
+        transform: translate(13px, 0%);
+      }
+    }
+
+    // Error
+    &.u_input-error {
+      .u_input-select-inner {
+        .u_select {
+          &__control {
+            border: 1px solid $u_pastelred !important;
+          }
+        }
+
+        &:focus,
+        &:focus-within {
+          .u_select {
+            &__control {
+              border: 1px solid $u_pastelred;
+            }
+          }
+
+          ~ label {
+            font-size: 12px;
+            line-height: 14px;
+            top: -8px;
+            color: $u_pastelred;
+            transform: translate(13px, 0%);
+          }
+        }
+      }
+
+      .u_required {
+        right: 45px !important;
+      }
+    }
+  }
+
+  // Form Textarea
+  &-textarea {
+    label {
+      top: 12px;
+      left: 0;
+      transform: translate(13px, 0%);
+    }
+
+    .u_textarea {
+      @include defaultFontStyle(500, 14, 16, $u_font);
+      border: 1px solid $u_darkborder;
+      border-radius: 5px;
+      background-color: $u_white;
+      outline: none;
+      padding: 16px 18px;
+      width: 100%;
+      resize: none;
+      outline: none;
+      -moz-appearance: none;
+      -webkit-appearance: none;
+      appearance: none;
+      overflow-y: auto;
+      @include mediaQuery($desktop) {
+        padding: 14px 18px;
+        @include mediaFontStyle(12, 14);
+      }
+
+      &-five-rows {
+        min-height: 80px;
+        max-height: 80px;
+      }
+
+      &-six-rows {
+        min-height: 100px;
+        max-height: 100px;
+        @include mediaQuery($desktop) {
+          min-height: 80px;
+          max-height: 80px;
+        }
+      }
+
+      &-view {
+        border: 1px solid transparent;
+        background-color: transparent;
+        border-bottom: 1px solid $u_darkborder;
+        resize: none;
+      }
+
+      &-read-only {
+        background: $u_bg;
+      }
+
+      // Input Hover
+      &:hover {
+        border-color: $u_title;
+      }
+
+      //Focus, Focus-within border
+      &:focus,
+      &:focus-within {
+        border-color: $u_blue;
+      }
+
+      &:focus,
+      &:focus-within {
+        border-color: $u_blue;
+
+        ~ label {
+          font-size: 12px;
+          line-height: 14px;
+          color: $u_blue;
+          top: -8px;
+          transform: translate(13px, 0%);
+        }
+      }
+
+      &:not(:placeholder-shown) {
+        color: $u_title;
+
+        ~ label {
+          font-size: 12px;
+          line-height: 14px;
+          top: -8px;
+          transform: translate(13px, 0%);
+        }
+      }
+
+      // Input Disabled
+      &:disabled, &.disabled {
+        background-color: $u_white;
+        color: $u_font !important;
+        border-color: $u_darkborder;
+      }
+    }
+
+    // Error
+    &.u_input-error {
+      .u_textarea {
+        border-color: $u_pastelred !important;
+
+        &:focus,
+        &:focus-within,
+        &:not(:placeholder-shown) {
+          border-color: $u_pastelred;
+
+          ~ label {
+            font-size: 12px;
+            line-height: 14px;
+            top: -8px;
+            color: $u_pastelred;
+            transform: translate(13px, 0%);
+          }
+        }
+      }
+    }
+  }
+
+  // Datepicker
+  &-datepicker {
+    .u_datepicker {
+      .react-datepicker {
+        &__input-container {
+          input {
+            @include defaultFontStyle(500, 14, 16, $u_font);
+            padding: 16px 18px;
+            border-radius: 5px;
+            padding-right: 45px;
+            background-color: $u_white;
+            @include mediaQuery($desktop) {
+              padding: 14px 18px;
+              @include mediaFontStyle(12, 14);
+            }
+
+            // Small Height Input
+            &.u_input-small {
+              padding: 11px 18px;
+              @include mediaQuery($desktop) {
+                padding: 10px 18px;
+              }
+            }
+
+            &:not(:placeholder-shown) {
+              color: $u_title;
+            }
+
+            // Input Disabled
+            &:disabled {
+              background-color: $u_white;
+              color: $u_font !important;
+              border-color: $u_darkborder;
+            }
+          }
+        }
+      }
+
+      &:focus,
+      &:focus-within {
+        ~ label {
+          font-size: 12px;
+          line-height: 14px;
+          color: $u_blue;
+          top: -8px;
+          transform: translate(13px, 0%);
+        }
+      }
+    }
+
+    // Select-Date
+    &.u_input-date-select {
+      label {
+        font-size: 12px;
+        line-height: 14px;
+        top: -8px;
+        transform: translate(13px, 0%);
+      }
+
+      .u_datepicker {
+        .react-datepicker {
+          &__input-container {
+            input {
+              color: $u_title;
+            }
+          }
+        }
+      }
+    }
+
+    // Error
+    &.u_input-error {
+      .u_datepicker {
+        .react-datepicker {
+          &__input-container {
+            input {
+              border-color: $u_pastelred !important;
+            }
+          }
+        }
+
+        &:focus,
+        &:focus-within {
+          ~ label {
+            font-size: 12px;
+            line-height: 14px;
+            color: $u_pastelred;
+            top: -8px;
+            transform: translate(13px, 0%);
+          }
+        }
+      }
+
+      .u_required {
+        right: 45px !important;
+      }
+    }
+
+    &.u_input-notice {
+      .u_datepicker {
+        .react-datepicker {
+          &__input-container {
+            input {
+              padding-right: 70px;
+            }
+          }
+        }
+      }
+
+      .u_input-note {
+        right: 45px;
+      }
+
+      .u_required {
+        right: 70px !important;
+      }
+    }
+  }
+
+  // By Default Notice-Icon
+  &-note {
+    position: absolute;
+    top: 50%;
+    right: 15px;
+    transform: translate(0px, -50%);
+  }
+
+  // By Default Notice-Icon Error
+  &-notice {
+    input {
+      padding-right: 40px;
+    }
+
+    .u_required {
+      right: 40px !important;
+    }
+  }
+
+  &-hours {
+    max-width: 100px;
+  }
+
+  // Password Input Eye
+  &-password {
+
+    input {
+      padding-right: 40px;
+    }
+
+    &-eye {
+      position: absolute;
+      top: 50%;
+      right: 10px;
+      transform: translate(0px, -50%);
+    }
+
+    .u_required {
+      right: 50px !important;
+    }
+  }
+}
+
+/* Input Auto Fill Change the white to any color */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 30px white inset !important;
+}
+
+// Form Error Message
+.u_error {
+  font-size: 14px;
+  color: $u_pastelred !important;
+  margin-top: 3px;
+
+  &:empty {
+    display: none;
+  }
+}
+
+
+// input with label
+.u_input-withlabel {
+  display: flex;
+  align-items: center;
+  height: 100%;
+
+  input {
+    border-radius: 5px 0 0 5px;
+  }
+
+  .u_input-label {
+    display: flex;
+    align-items: center;
+    height: 100%;
+
+    @include defaultFontStyle(500, 14, 16, $u_font);
+    border-radius: 0 5px 5px 0;
+    border: 1px solid $u_darkborder;
+    border-left: 0;
+    min-width: 70px;
+    justify-content: center;
+  }
+}

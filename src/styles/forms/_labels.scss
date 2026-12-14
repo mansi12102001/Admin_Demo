@@ -1,0 +1,43 @@
+// Form Label
+.u_label {
+  display: block;
+  @include defaultFontStyle(500, 14, 18, $u_title);
+
+  &_header {
+    font-weight: 600;
+    @include mediaFontStyle(16, 20);
+    @include mediaQuery($desktop) {
+      @include mediaFontStyle(14, 16);
+    }
+  }
+
+  span {
+    margin: 0 2px;
+    @include defaultFontStyle(800, 16, 18, $u_pastelred);
+  }
+
+  &-text {
+    span {
+      @include defaultFontStyle(500, 14, 18, $u_title);
+    }
+
+    .u_select__control {
+      padding: 2px 0;
+    }
+  }
+
+  &-info {
+    font-size: 1.4rem;
+    color: $u_font;
+  }
+
+  &-title {
+    span {
+      @include defaultFontStyle(500, 14, 18, $u_font);
+    }
+
+    .u_select__control {
+      padding: 2px 0;
+    }
+  }
+}

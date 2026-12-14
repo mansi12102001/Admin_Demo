@@ -1,0 +1,75 @@
+// for layout heading
+.u_project-header {
+  background: $u_white;
+  padding: 15px 20px;
+  border: 1px solid #e8eaf2;
+  @include mediaQuery($desktop) {
+    padding: 10px 15px;
+  }
+
+  > .u_flex {
+    width: 33.33%;
+  }
+
+  .u_header-breadcrumb {
+    &-arrow {
+      border: 1px solid $u_lightborder;
+      transform: rotate(-180deg);
+      flex-shrink: 0;
+    }
+
+    ul {
+      li {
+        list-style: none;
+        cursor: pointer;
+        @include defaultFontStyle(600, 16, 20, $u_font);
+        padding-right: 15px;
+        text-transform: capitalize;
+        position: relative;
+        @include mediaQuery($desktop) {
+          @include mediaFontStyle(14, 16);
+        }
+
+        &:after {
+          content: "/";
+          position: absolute;
+          right: 4px;
+        }
+
+        &:last-child {
+          color: $u_title;
+          pointer-events: none;
+
+          &:after {
+            content: none;
+          }
+        }
+
+        span {
+          width: 200px;
+        }
+      }
+    }
+  }
+
+}
+
+// new layout
+.u_hrms {
+  height: 100%;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 1px;
+}
+
+section.u_hrms {
+  > div:not([class]) {
+    height: 100%;
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 1px;
+  }
+}
+

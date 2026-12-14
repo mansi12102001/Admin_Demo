@@ -1,0 +1,20 @@
+// Error Pages
+.u_error-page {
+  background: $u_white;
+  margin: 20px;
+  height: calc(100vh - 150px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+
+  h2 {
+    @include mediaFontStyle(30, 36);
+    margin-top: 40px;
+  }
+
+  &-link {
+    @include mediaFontStyle(14, 16);
+  }
+}

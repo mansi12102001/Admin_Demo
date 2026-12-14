@@ -1,0 +1,187 @@
+import React, {useState, useEffect, useRef} from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import UFilterSearch from 'ubs-framework/v2/common/UFilters/UFilterSearch/UFilterSearch';
+import { FilterSelect } from 'ubs-framework/v2/common/UFilters/FilterSelect/filter-select';
+import { AMOUNT_FORMAT_OPTIONS, PRODUCT_ITEMS, CATEGORY_LIST } from '../../../../common/constant';
+import UInput from "ubs-framework/v2/UInput";
+import Popup from "reactjs-popup";
+import UPopup from "ubs-framework/v2/UPopup";
+import UFilters from "ubs-framework/v2/common/UFilters/UFilters/UFilters";
+import * as Icon from 'ubs-icons';
+import {COLOR} from "../../../../common/constant";
+
+const PAYMENT_TYPE_LIST = [
+    {label: 'Monthly', value: '1'},
+    {label: 'Quarterly', value: '3'},
+    {label: 'Half Yearly', value: '6'},
+    {label: 'Yearly', value: '12'},
+];
+
+const Filters = ({ totalRecords, search, onSearchChange, amountFormat, onAmountFormatChange, onDownload, downloadLoader, category, billingCycle, products, onFilterChange }) => {
+    const dispatch = useDispatch();
+    const _CMF = useSelector(e => e.auth.categoryMrrFilter);
+    const mrrPopupRef = useRef(null);
+
+    const [mrrRange, setMrrRange] = useState({
+        from: _CMF?.mrrRange?.from || '',
+        to: _CMF?.mrrRange?.to || ''
+    });
+
+    useEffect(() => {
+        setMrrRange({
+            from: _CMF?.mrrRange?.from || '',
+            to: _CMF?.mrrRange?.to || ''
+        });
+    }, [_CMF?.mrrRange]);
+
+    const handle = {
+        rangeChange: (val, name) => {
+            setMrrRange(prev => ({ ...prev, [name]: val }));
+        },
+        applyRange: () => {
+            dispatch({ type: "CATEGORY_MRR_FILTER", payload: { mrrRange, currentPage: 1 } });
+        },
+        removeRange: (e) => {
+            e.stopPropagation();
+            setMrrRange({ from: '', to: '' });
+            dispatch({ type: "CATEGORY_MRR_FILTER", payload: { mrrRange: { from: '', to: '' }, currentPage: 1 } });
+        }
+    };
+
+    return (
+        <div className="u_header-filters">
+            <div className="u_header-filters-title">
+                <div className="u_flex u_align-center">
+                    <h5 className="u_mr-10">{totalRecords} <span>Companies</span></h5>
+                </div>
+                <span className="u_small-font u_color-gray">Companies grouped by MRR slabs with category ratings A/B/C/D</span>
+            </div>
+
+            <div className="u_flex u_align-center u_filter-modal">
+                <div className="u_flex u_align-center">
+                    <div className="u_form-group u_flex u_align-center u_mr-10">
+                        <UFilterSearch
+                            search={search}
+                            onSearch={onSearchChange}
+                            placeholder="Search..."
+                        />
+                        <div className="u_filter">
+                            <FilterSelect
+                                params={{
+                                    options: AMOUNT_FORMAT_OPTIONS,
+                                    value: AMOUNT_FORMAT_OPTIONS.find(opt => opt.value === amountFormat),
+                                    onChange: (e) => onAmountFormatChange(e?.value),
+                                    isClearable: false,
+                                    placeholder: 'Amount Display',
+                                }}
+                                type=""
+                            />
+                        </div>
+
+                        <Popup
+                            ref={mrrPopupRef}
+                            trigger={open => (
+                                <div className={`u_filter u_filter-select ${(mrrRange?.from || mrrRange?.to) ? 'active' : ''}`}>
+                                    <div className="u_select__control">
+                                        <div className="u_select__single-value u_py-6 u_pl-6 u_pr-10">
+                                            <div className="u_flex u_align-center">
+                                                <Icon.Loan size={14} fill={(mrrRange?.from || mrrRange?.to) ? COLOR.u_blue : COLOR.u_icon_bg}/>
+                                                <span className="u_flex u_mx-8">
+                                                    {(mrrRange?.from || mrrRange?.to)
+                                                        ? `MRR: ${mrrRange?.from || 0} - ${mrrRange?.to || '∞'}`
+                                                        : 'MRR Range'}
+                                                </span>
+                                                {(mrrRange?.from || mrrRange?.to) &&
+                                                <span className="u_lh-0 u_cp" onClick={handle.removeRange}>
+                                                    <Icon.Close size={14} fill={COLOR.u_blue}/>
+                                                </span>}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            )}
+                            position="bottom center"
+                            closeOnDocumentClick
+                            closeOnEscape
+                            className="u_popover-container"
+                            arrow={false}
+                            onClose={handle.applyRange}
+                            contentStyle={{zIndex: 100000005}}
+                            overlayStyle={{zIndex: 100000005}}
+                        >
+                            <div className="u_popover u_custom-menu u_p-15" style={{width: '300px'}}>
+                                <div className="u_row">
+                                    <div className="u_col-6">
+                                        <UInput label="From">
+                                            <input className="u_input-small" type="number" name="from" placeholder=" " value={mrrRange?.from}
+                                                   onKeyDown={e => ["e", "E", "+", "-"].includes(e.key) && e.preventDefault()}
+                                                   autoComplete="off" onWheel={e => e.target.blur()} onChange={e => handle.rangeChange(e?.target?.value, 'from')}/>
+                                        </UInput>
+                                    </div>
+                                    <div className="u_col-6">
+                                        <UInput label="To">
+                                            <input className="u_input-small" type="number" name="to" placeholder=" " value={mrrRange?.to}
+                                                   onKeyDown={e => ["e", "E", "+", "-"].includes(e.key) && e.preventDefault()}
+                                                   autoComplete="off" onWheel={e => e.target.blur()} onChange={e => handle.rangeChange(e?.target?.value, 'to')}/>
+                                        </UInput>
+                                    </div>
+                                </div>
+                            </div>
+                        </Popup>
+                    </div>
+                    <UFilters
+                        filters={null}
+                        innerFilters={
+                            <React.Fragment>
+                                <FilterSelect
+                                    params={{
+                                        options: CATEGORY_LIST,
+                                        value: CATEGORY_LIST.find(opt => opt.value === category) || null,
+                                        onChange: (e) => onFilterChange(e?.value ?? "", 'category'),
+                                        isClearable: true,
+                                        placeholder: 'Select Category'
+                                    }}
+                                    type="category"
+                                />
+                                <FilterSelect
+                                    params={{
+                                        options: PAYMENT_TYPE_LIST,
+                                        value: PAYMENT_TYPE_LIST.find(opt => opt.value === billingCycle) || null,
+                                        onChange: (e) => onFilterChange(e?.value ?? "", 'billingCycle'),
+                                        isClearable: true,
+                                        placeholder: 'Select Billing Cycle'
+                                    }}
+                                    type="billingCycle"
+                                />
+                                <FilterSelect
+                                    params={{
+                                        options: PRODUCT_ITEMS,
+                                        value: Array.isArray(products) ? PRODUCT_ITEMS.filter(opt => products.includes(opt.value)) : [],
+                                        onChange: (selected) => onFilterChange(selected ? selected.map(s => s.value) : [], 'products'),
+                                        isClearable: true,
+                                        isMulti: true,
+                                        placeholder: 'Select Products'
+                                    }}
+                                    type="products"
+                                />
+                            </React.Fragment>
+                        }
+                        offset={9999}
+                        filtersLength={{
+                            category: category || undefined,
+                            billingCycle: billingCycle || undefined,
+                            products: products?.length > 0 ? products : undefined,
+                        }}
+                    />
+                    <UPopup params={{className: "u_tooltip"}} desc={<span>Download As XLS</span>}>
+                        <div className="u_icon-rollover u_filters-icon u_cp u_ml-10" onClick={onDownload}>
+                            {downloadLoader ? <Icon.Preloader className="u_spin" fill={COLOR.u_icon_bg} size={18}/> : <Icon.Download fill={COLOR.u_icon_bg} size={18}/>}
+                        </div>
+                    </UPopup>
+                </div>
+            </div>
+        </div>
+    );
+};
+
+export default Filters;
